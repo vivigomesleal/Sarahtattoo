@@ -21,7 +21,6 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 .desktop-nav { gap: clamp(16px, 2.3vw, 36px); }
 .desktop-nav a { white-space: nowrap; }
 .page-main { padding-top: var(--header-height); }
-.section { padding-block: clamp(30px, 5vw, 54px); }
 .section-heading h2 { font-size: clamp(1.8rem, 4.2vw, 3.125rem); line-height: 1.05; }
 .section-heading p, .section-description { line-height: 1.6; }
 .page-hero h1, .page-hero .hero-title {
@@ -174,10 +173,9 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 /* 11 — CELULAR */
 @media (max-width: 640px) {
   :root { --header-height: 68px; --responsive-gutter: 16px; }
-  .section { padding-block: 30px; }
   .section-description { font-size: .95rem; }
   .header-inner { gap: 6px; }
-  .site-header .logo { font-size: clamp(11px, 3vw, 15px); letter-spacing: .06em; white-space: nowrap; }
+  .site-header .logo { font-size: clamp(11px, 15px); letter-spacing: .06em; white-space: nowrap; }
   .header-actions { gap: 4px; }
   .language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 40px; padding-inline: 4px; font-size: 11px; }
   .menu-button { padding: 0 4px; min-width: 40px; min-height: 44px; }
@@ -187,12 +185,12 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
   .menu-nav a { font-size: clamp(1.2rem, 5vw, 1.6rem); }
   .menu-bottom .gradient-button { max-width: 100%; }
   .hero-content { padding-bottom: 36px; }
-  .hero h1 { font-size: clamp(3.4rem, 9vw, 3.5rem); line-height: 1; }
+  .hero h1 { font-size: 62px; line-height: 1; }
   .hero h1 span { display: inline; }
   .hero-copy { margin-top: 18px; font-size: 15px; }
   .hero-tabs { display: grid; margin-top: 24px; }
   .hero-tab { min-width: 0; }
-  .eyebrow, .section-kicker { font-size: 14px; letter-spacing: .16em; }
+  .eyebrow, .section-kicker { font-size: 17px; letter-spacing: .16em; }
   .hero .gradient-button { margin: 5px 40px; }
   .tattoo-grid { gap: 10px; }
   .tattoo-grid .tattoo-card { border-radius: 14px; }
