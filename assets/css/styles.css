@@ -1,3 +1,8 @@
+
+/* =====================================================
+   01 — VARIÁVEIS E BASE
+===================================================== */
+
 :root {
   --bg: #050505;
   --bg-soft: #0b0912;
@@ -16,7 +21,9 @@
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -33,7 +40,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.menu-open { overflow: hidden; }
+body.menu-open {
+  overflow: hidden;
+}
 
 img {
   display: block;
@@ -41,12 +50,18 @@ img {
   height: auto;
 }
 
-a { color: inherit; }
+a {
+  color: inherit;
+}
 
 button,
-a { -webkit-tap-highlight-color: transparent; }
+a {
+  -webkit-tap-highlight-color: transparent;
+}
 
-button { font: inherit; }
+button {
+  font: inherit;
+}
 
 :focus-visible {
   outline: 3px solid #7aa7ff;
@@ -55,7 +70,7 @@ button { font: inherit; }
 
 .skip-link {
   position: fixed;
-  z-index: 1000;
+  z-index: 3000;
   top: 12px;
   left: 12px;
   padding: 10px 16px;
@@ -65,29 +80,39 @@ button { font: inherit; }
   transition: transform .2s ease;
 }
 
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 
 .container {
-  width: min(calc(100% - 200px), var(--container));
+  width: min(calc(100% - 48px), var(--container));
   margin-inline: auto;
 }
 
+/* =====================================================
+   02 — HEADER E NAVEGAÇÃO
+===================================================== */
+
 .site-header {
   position: fixed;
-  z-index: 50;
+  z-index: 1000;
   inset: 0 0 auto;
   height: var(--header-height);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  background: rgba(27, 27, 43, 0.24);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(1, 1, 1, 0.333);
   backdrop-filter: blur(16px);
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .header-inner {
   height: 100%;
-  display: flex;
+  display: grid;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 30px;
+  grid-template-columns: 1fr auto 1fr;
 }
 
 .logo {
@@ -98,21 +123,29 @@ button { font: inherit; }
   font-size: 20px;
   letter-spacing: .18em;
   color: #fff;
+  justify-self: start;
+  white-space: nowrap;
 }
 
-.logo span:first-child { color: var(--blue); }
-.logo span:last-child { color: var(--pink); }
+.logo span:first-child {
+  color: var(--blue);
+}
+
+.logo span:last-child {
+  color: var(--pink);
+}
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 22px;
+  justify-self: end;
 }
 
 .language-switcher {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 14px;
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -124,15 +157,17 @@ button { font: inherit; }
   border-radius: 999px;
   text-align: center;
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  color: #aaa7b0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
 }
 
 .language-switcher a[aria-current="page"] {
   color: #fff;
   background: linear-gradient(135deg, var(--blue), var(--pink));
+  font-weight: 700;
 }
 
 .menu-button,
@@ -155,51 +190,21 @@ button { font: inherit; }
 }
 
 .menu-icon {
-  width: 18px;
+  width: 24px;
   height: 12px;
-  display: inline-grid;
-  gap: 4px;
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .menu-icon span {
   display: block;
-  height: 1px;
+  height: 2px;
   background: currentColor;
-}
-
-
-
-.hero {
-  min-height: 100svh;
-
-  position: relative;
-
-  isolation: isolate;
-
-  display: grid;
-  align-items: end;
-
-  overflow: hidden;
-
-  background: #05050700;
-}
-
-/* =========================================================
-   NOVO HEADER — DESKTOP + TABLET + MOBILE
-   Adicione este bloco AO FINAL do seu CSS
-   ========================================================= */
-
-/* ---------- HEADER BASE ---------- */
-
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 80px;
-  z-index: 1000;
-  background: rgba(1, 1, 1, 0.333);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .site-header .container {
@@ -207,26 +212,6 @@ button { font: inherit; }
   height: 100%;
   margin: 0 auto;
 }
-
-.header-inner {
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 30px;
-}
-
-
-/* ---------- LOGO ---------- */
-
-.logo {
-  justify-self: start;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-
-/* ---------- MENU DESKTOP ---------- */
 
 .desktop-nav {
   display: flex;
@@ -239,17 +224,13 @@ button { font: inherit; }
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 80px;
-
+  height: var(--header-height);
   color: #f9f9f9;
   text-decoration: none;
-
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.04em;
-
-  transition:
-    color 0.25s ease,
+  transition: color 0.25s ease,
     opacity 0.25s ease;
 }
 
@@ -259,19 +240,15 @@ button { font: inherit; }
   left: 0;
   right: 0;
   bottom: 20px;
-
   height: 2px;
-
   background: linear-gradient(
     90deg,
     #ff4fa3,
     #7c5cff,
     #20c8ff
   );
-
   transform: scaleX(0);
   transform-origin: center;
-
   transition: transform 0.25s ease;
 }
 
@@ -284,59 +261,18 @@ button { font: inherit; }
   color: #7b7b7b;
 }
 
-
-/* ---------- AÇÕES DO HEADER ---------- */
-
-.header-actions {
-  justify-self: end;
-
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-
-/* ---------- IDIOMAS ---------- */
-
-.language-switcher {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.language-switcher a {
-  color: #ffffff;
-  text-decoration: none;
-
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-
-  transition: opacity 0.2s ease;
-}
-
 .language-switcher a:hover {
   opacity: 0.55;
 }
 
-.language-switcher a[aria-current="page"] {
-  font-weight: 700;
-}
-
-
-/* ---------- BOTÃO MENU ---------- */
-
 .menu-button {
   display: none;
-
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   padding: 0;
   border: 0;
   background: transparent;
-
   color: #fcfbfb;
   cursor: pointer;
 }
@@ -347,299 +283,20 @@ button { font: inherit; }
   letter-spacing: 0.06em;
 }
 
-.menu-icon {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-
-  width: 24px;
-}
-
-.menu-icon span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-
-  transition:
-    transform 0.25s ease,
-    opacity 0.25s ease;
-}
-
 /* =====================================================
-   CONTATO / BRIEFING DE TATUAGEM
+   03 — MENU MOBILE
 ===================================================== */
-
-.tattoo-contact {
-  background:
-    radial-gradient(
-      circle at 10% 20%,
-      rgba(52, 124, 255, .08),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 90% 80%,
-      rgba(239, 57, 174, .08),
-      transparent 35%
-    ),
-    var(--bg);
-}
-
-
-/* INTRO */
-
-.contact-intro {
-  max-width: 760px;
-  margin-bottom: 50px;
-}
-
-.contact-intro h2 {
-  margin: 0 0 18px;
-  color: var(--text);
-  font-size: clamp(2.3rem, 5vw, 4.5rem);
-  line-height: .95;
-  letter-spacing: -.04em;
-}
-
-.contact-intro p:last-child {
-  max-width: 650px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-
-/* FORMULÁRIO */
-
-.tattoo-form {
-  max-width: 950px;
-  margin: 0 auto;
-  padding: clamp(24px, 5vw, 55px);
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255,255,255,.045),
-      rgba(255,255,255,.015)
-    );
-
-  box-shadow: var(--shadow);
-}
-
-
-/* SEÇÕES */
-
-.form-section {
-  padding-bottom: 40px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid var(--line);
-}
-
-.form-section:last-of-type {
-  margin-bottom: 35px;
-}
-
-
-/* TÍTULO DA SEÇÃO */
-
-.form-section-title {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 28px;
-}
-
-.form-section-title span {
-  display: grid;
-  place-items: center;
-
-  width: 38px;
-  height: 38px;
-
-  border-radius: 50%;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--blue),
-      var(--violet),
-      var(--pink)
-    );
-
-  color: #fff;
-  font-size: .75rem;
-  font-weight: 800;
-}
-
-.form-section-title h3 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.25rem;
-}
-
-
-/* CAMPOS */
-
-.tattoo-form .field {
-  margin-bottom: 22px;
-}
-
-.tattoo-form .form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.tattoo-form label {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--text);
-  font-size: .9rem;
-  font-weight: 650;
-}
-
-
-.tattoo-form input,
-.tattoo-form select,
-.tattoo-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-
-  border: 1px solid var(--line);
-  border-radius: 14px;
-
-  padding: 15px 17px;
-
-  background: rgba(0, 0, 0, .28);
-  color: var(--text);
-
-  font: inherit;
-
-  outline: none;
-
-  transition:
-    border-color .25s ease,
-    box-shadow .25s ease,
-    background .25s ease;
-}
-
-
-.tattoo-form input::placeholder,
-.tattoo-form textarea::placeholder {
-  color: #77747d;
-}
-
-
-.tattoo-form select {
-  cursor: pointer;
-}
-
-
-.tattoo-form option {
-  background: var(--surface);
-  color: var(--text);
-}
-
-
-.tattoo-form textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-
-.tattoo-form input:focus,
-.tattoo-form select:focus,
-.tattoo-form textarea:focus {
-  border-color: var(--violet);
-
-  background: rgba(155, 66, 255, .04);
-
-  box-shadow:
-    0 0 0 3px rgba(155, 66, 255, .10);
-}
-
-
-.tattoo-form small {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: .78rem;
-  line-height: 1.5;
-}
-
-
-/* ERRO */
-
-.tattoo-form .field.has-error input,
-.tattoo-form .field.has-error select,
-.tattoo-form .field.has-error textarea {
-  border-color: #ff4d7d;
-}
-
-
-/* BOTÃO */
-
-.tattoo-form, 
-.gradient-button,
-.gradient-button-tatu {
-  width: 100%;
-  min-height: 56px;
-  cursor: pointer;
-}
-
-
-/* STATUS */
-
-.form-note {
-  margin: 15px 0 0;
-  color: var(--muted);
-  font-size: .82rem;
-  line-height: 1.5;
-  text-align: center;
-}
-
-
-/* RESPONSIVO */
-
-@media (max-width: 700px) {
-
-  .tattoo-form {
-    padding: 25px 20px;
-    border-radius: 20px;
-  }
-
-  .tattoo-form .form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .form-section-title {
-    margin-bottom: 24px;
-  }
-
-  .contact-intro {
-    margin-bottom: 35px;
-  }
-
-}
-
-/* =========================================================
-   MENU MOBILE / TABLET
-   ========================================================= */
 
 .menu-overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
-
-  display: none;
-
+  display: grid;
   background: rgba(0, 0, 0, 0.35);
+  place-items: stretch end;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .25s ease, visibility .25s ease;
 }
 
 .menu-overlay[aria-hidden="false"] {
@@ -649,354 +306,203 @@ button { font: inherit; }
 .menu-backdrop {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   border: 0;
-  background: transparent;
+  background: rgba(0,0,0,.55);
   cursor: pointer;
+  backdrop-filter: blur(2px);
 }
 
 .menu-panel {
-  position: absolute;
+  position: relative;
   top: 0;
   right: 0;
-
-  width: min(500px, 90vw);
+  width: min(500px, 100%);
   height: 100%;
-
-  padding: 100px 40px 40px;
-
-  background: #fff;
-
+  padding: 20px;
+  background: var(--bg-soft);
   overflow-y: auto;
-
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform .35s cubic-bezier(.22,.61,.36,1);
+  min-height: 100%;
+  border-left: 1px solid rgba(255,255,255,.1);
 }
 
 .menu-overlay[aria-hidden="false"] .menu-panel {
   transform: translateX(0);
 }
 
-
-/* ---------- BOTÃO FECHAR ---------- */
-
 .close-button {
   position: absolute;
   top: 25px;
   right: 30px;
-
   width: 44px;
   height: 44px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: 0;
   background: transparent;
-
   font-size: 32px;
   line-height: 1;
-
   cursor: pointer;
 }
-
-
-/* ---------- LINKS DO MENU ---------- */
 
 .menu-nav {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  margin-top: 50px;
+  align-items: center;
 }
 
 .menu-nav a {
   color: #fffefe;
   text-decoration: none;
-
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.2;
-
+  font-size: clamp(18px, 4vw, 28px);
+  font-weight: 850;
+  line-height: 1;
   transition: opacity 0.2s ease;
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  letter-spacing: -.03em;
+  text-transform: uppercase;
 }
 
 .menu-nav a:hover {
   opacity: 0.55;
 }
 
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 1024px) {
-
-  .site-header {
-    height: 72px;
-  }
-
-  .site-header .container {
-    width: min(calc(100% - 48px), var(--container));
-  }
-
-  .header-inner {
-    grid-template-columns: 1fr auto auto;
-    gap: 20px;
-  }
-
-  .desktop-nav {
-    gap: 22px;
-  }
-
-  .desktop-nav a {
-    font-size: 13px;
-    height: 72px;
-  }
-
-  .desktop-nav a::after {
-    bottom: 17px;
-  }
-
-  .language-switcher {
-    gap: 10px;
-  }
+.menu-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
 }
 
-
-/* =========================================================
-   TABLET MENOR / ENTRA MENU HAMBÚRGUER
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-  .site-header {
-    height: 70px;
-  }
-
-  .site-header .container {
-    width: calc(100% - 40px);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  /* Esconde menu horizontal */
-  .desktop-nav {
-    display: none;
-  }
-
-  /* Logo à esquerda */
-  .logo {
-    flex: 1;
-  }
-
-  /* Idiomas + botão à direita */
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .menu-button {
-    display: flex;
-  }
-
-  .language-switcher {
-    gap: 10px;
-  }
-
-  .language-switcher a {
-    font-size: 11px;
-  }
+.menu-overlay.is-open .menu-panel {
+  transform: translateX(0);
 }
 
-
-/* =========================================================
-   CELULAR
-   ========================================================= */
-
-@media (max-width: 480px) {
-
-  .site-header {
-    height: 64px;
-  }
-
-  .site-header .container {
-    width: calc(100% - 28px);
-  }
-
-  .header-actions {
-    gap: 12px;
-  }
-
- 
-
-  .language-switcher a {
-    font-size: 10px;
-  }
-
-  .menu-label {
-    display: none;
-  }
-
-  .menu-icon {
-    width: 22px;
-  }
-
- 
-
-  .menu-nav a {
-    font-size: 24px;
-  }
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-
-/* =========================================================
-   CELULAR MUITO PEQUENO
-   ========================================================= */
-
-@media (max-width: 360px) {
-
-  
- 
-
-  .language-switcher a {
-    font-size: 9px;
-  }
-
-  .menu-icon {
-    width: 20px;
-  }
+.menu-nav a[aria-current="page"] {
+  color: #6e91ff;
 }
 
+.menu-bottom {
+  display: grid;
+  gap: 22px;
+  margin-top: 30px;
+  justify-items: center;
+}
+
+.menu-bottom .language-switcher {
+  justify-content: center;
+}
 
 /* =====================================================
-   BACKGROUND
-   ===================================================== */
+   04 — SEÇÕES E TIPOGRAFIA
+===================================================== */
 
-.hero-background {
-  position: absolute;
+.section {
+  padding-block: 10px;
+}
 
-  inset: 0;
+.section-dark {
+  background: #050505;
+}
 
-  z-index: -3;
+.section-gradient {
+  background: radial-gradient(circle at 20% 50%, rgba(52,124,255,.14), transparent 35%),
+    radial-gradient(circle at 80% 50%, rgba(239,57,174,.14), transparent 35%),
+    #0b0914;
+}
 
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.section-heading h2 {
+  margin: 0 0 16px;
+  max-width: 760px;
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.section-heading p {
+  max-width: 1450px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.section-description {
+  max-width: 1400px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   05 — HOME / HERO E BOTÕES
+===================================================== */
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
   overflow: hidden;
+  background: #05050700;
 }
-
-
-/* FOTO */
-
-.hero-background-image {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  /*
-    Ajuste o enquadramento aqui.
-    Exemplos:
-
-    center center
-    center top
-    60% center
-    70% top
-  */
-
-  object-position: center center;
-
-  filter:
-    brightness(.52)
-    contrast(1.08)
-    saturate(.9);
-
-  transform: scale(1.03);
-}
-
-
-/* =====================================================
-   LUZ AZUL
-   ===================================================== */
 
 .hero-glow {
   position: absolute;
-
   pointer-events: none;
-
   border-radius: 50%;
-
   filter: blur(100px);
-
   mix-blend-mode: screen;
-
   opacity: .55;
 }
-
 
 .hero-glow-blue {
   width: 650px;
   height: 650px;
-
   left: -250px;
   top: 5%;
-
-  background:
-    rgba(52, 124, 255, .65);
+  background: rgba(52, 124, 255, .65);
 }
-
-
-/* =====================================================
-   LUZ VIOLETA
-   ===================================================== */
 
 .hero-glow-violet {
   width: 750px;
   height: 600px;
-
   left: 30%;
   bottom: -350px;
-
-  background:
-    rgba(155, 66, 255, .65);
+  background: rgba(155, 66, 255, .65);
 }
-
-
-/* =====================================================
-   LUZ ROSA
-   ===================================================== */
 
 .hero-glow-pink {
   width: 600px;
   height: 700px;
-
   right: -250px;
   bottom: -100px;
-
-  background:
-    rgba(239, 57, 174, .55);
+  background: rgba(239, 57, 174, .55);
 }
-
-
-/* =====================================================
-   OVERLAY
-   ===================================================== */
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-
   background: linear-gradient(
     90deg,
     rgba(0, 0, 0, .45) 0%,
@@ -1030,7 +536,9 @@ button { font: inherit; }
   font-weight: 950;
 }
 
-.hero h1 span { display: block; }
+.hero h1 span {
+  display: block;
+}
 
 .hero-copy {
   max-width: 620px;
@@ -1043,7 +551,8 @@ button { font: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 45px;
+  min-height: 44px;
+  max-width: 100%;
   margin-top: 32px;
   padding: 0 30px;
   border: 0;
@@ -1056,6 +565,17 @@ button { font: inherit; }
   font-size: 12px;
   font-weight: 900;
   box-shadow: 0 14px 40px rgba(155,66,255,.2);
+  width: fit-content;
+  text-align: center;
+  cursor: pointer;
+}
+
+#tattoos .gradient-button-tatu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 25px auto 0;
 }
 
 .hero-tabs {
@@ -1085,39 +605,294 @@ button { font: inherit; }
   box-shadow: inset 0 -1px 0 var(--pink);
 }
 
-.section {
-  padding-block: 50px;
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
-.section-dark { background: #050505; }
-
-.section-gradient {
-  background:
-    radial-gradient(circle at 20% 50%, rgba(52,124,255,.14), transparent 35%),
-    radial-gradient(circle at 80% 50%, rgba(239,57,174,.14), transparent 35%),
-    #0b0914;
+.hero-background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.section-heading {
-  max-width: 1450px;
-  margin-bottom: 48px;
-}
+/* =====================================================
+   AGENDA — BOTÃO DE ABERTURA
+===================================================== */
 
-.section-heading h2 {
-  margin: 0;
-  max-width: 760px;
-  font-size: clamp(40px, 6vw, 50px);
-  line-height: .94;
-  letter-spacing: -.045em;
+  .agenda-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-transform: uppercase;
+
+  width: fit-content;
+  padding: 12px 30px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, .04);
+  color: var(--text);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease;
+
 }
 
-.section-heading p {
-  max-width: 1450px;
-  margin: 24px 0 0;
-  color: var(--muted);
-  font-size: 17px;
+.agenda-button:hover {
+  border-color: var(--violet);
+  background: rgba(155, 66, 255, .12);
 }
+
+.agenda-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* =====================================================
+   AGENDA — MODAL
+===================================================== */
+
+.agenda-modal {
+  width: min(540px, calc(100% - 32px));
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: 0;
+
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 24px);
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.agenda-modal[open] {
+  animation: agenda-enter .3s ease;
+}
+
+
+/* FUNDO DA JANELA */
+
+.agenda-modal::backdrop {
+  background: rgba(0, 0, 0, .78);
+  backdrop-filter: blur(8px);
+}
+
+body.agenda-open {
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   AGENDA — CONTEÚDO
+===================================================== */
+
+.agenda-content {
+  position: relative;
+  padding: 32px;
+}
+
+
+/* BOTÃO FECHAR */
+
+.agenda-close {
+  position: absolute;
+
+  top: 14px;
+  right: 14px;
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--muted);
+
+  font-size: 26px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: background .25s ease;
+}
+
+.agenda-close:hover {
+  background: var(--violet);
+  color: #fff;
+}
+
+
+/* CABEÇALHO */
+
+.agenda-heading {
+  margin-bottom: 24px;
+  padding-right: 28px;
+}
+
+.agenda-heading .section-kicker {
+  margin-bottom: 8px;
+}
+
+.agenda-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.agenda-heading p:last-child {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+
+/* =====================================================
+   AGENDA — LISTA DE DATAS
+===================================================== */
+
+.agenda-list {
+  display: grid;
+  gap: 12px;
+}
+
+.agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, .025);
+
+  transition: border-color .25s ease;
+}
+
+.agenda-item:hover {
+  border-color: var(--violet);
+}
+
+
+/* BLOCO DA DATA */
+
+.agenda-date {
+  flex: 0 0 85px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-height: 72px;
+  padding: 10px;
+
+  border-radius: 10px;
+
+  background: rgba(155, 66, 255, .10);
+}
+
+.agenda-date span {
+  color: #bc93f6;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.agenda-date strong {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* LOCAL DE ATENDIMENTO */
+
+.agenda-details {
+  min-width: 0;
+}
+
+.agenda-details h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.agenda-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+
+/* =====================================================
+   AGENDA — RODAPÉ
+===================================================== */
+
+.agenda-footer {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.agenda-footer .gradient-button {
+  width: fit-content;
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: .8rem;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.agenda-footer p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+
+/* =====================================================
+   AGENDA — ANIMAÇÃO
+===================================================== */
+
+@keyframes agenda-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================================
+   06 — HOME / PORTFÓLIO E OUTRAS SEÇÕES
+===================================================== */
 
 .tattoo-grid {
   display: grid;
@@ -1125,7 +900,7 @@ button { font: inherit; }
   gap: 16px;
 }
 
-.tattoo-card {
+.tattoo-grid .tattoo-card {
   position: relative;
   min-height: 300px;
   overflow: hidden;
@@ -1134,7 +909,7 @@ button { font: inherit; }
   background: #0b0b0e;
 }
 
-.tattoo-card img {
+.tattoo-grid .tattoo-card img {
   width: 100%;
   height: 100%;
   min-height: 300px;
@@ -1142,16 +917,18 @@ button { font: inherit; }
   transition: transform .5s ease;
 }
 
-.tattoo-card:hover img { transform: scale(1.045); }
+.tattoo-grid .tattoo-card:hover img {
+  transform: scale(1.045);
+}
 
-.tattoo-card::after {
+.tattoo-grid .tattoo-card::after {
   content: "";
   position: absolute;
   inset: 40% 0 0;
   background: linear-gradient(transparent, rgba(0,0,0,.88));
 }
 
-.tattoo-card h3 {
+.tattoo-grid .tattoo-card h3 {
   position: absolute;
   z-index: 1;
   inset: auto 18px 16px;
@@ -1241,7 +1018,10 @@ button { font: inherit; }
   background: #07070b;
 }
 
-.stars { color: var(--pink); letter-spacing: .2em; }
+.stars {
+  color: var(--pink);
+  letter-spacing: .2em;
+}
 
 .testimonial blockquote {
   margin: 20px 0;
@@ -1261,8 +1041,7 @@ button { font: inherit; }
   border: 1px solid rgba(52,124,255,.5);
   border-radius: 24px;
   text-align: center;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(52,124,255,.09), transparent 40%),
+  background: radial-gradient(circle at 30% 30%, rgba(52,124,255,.09), transparent 40%),
     radial-gradient(circle at 70% 70%, rgba(239,57,174,.09), transparent 40%),
     #050507;
 }
@@ -1274,7 +1053,13 @@ button { font: inherit; }
   text-transform: uppercase;
 }
 
-.cta-card p { color: var(--muted); }
+.cta-card p {
+  color: var(--muted);
+}
+
+/* =====================================================
+   07 — RODAPÉ
+===================================================== */
 
 .site-footer {
   padding-block: 54px 26px;
@@ -1319,17 +1104,12 @@ button { font: inherit; }
   place-items: center;
   width: 42px;
   height: 42px;
-
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
-
   background: rgba(255, 255, 255, 0.02);
-
   color: #ffffff;
   text-decoration: none;
-
-  transition:
-    transform 0.3s ease,
+  transition: transform 0.3s ease,
     border-color 0.3s ease,
     color 0.3s ease,
     box-shadow 0.3s ease,
@@ -1339,7 +1119,6 @@ button { font: inherit; }
 .socials svg {
   width: 18px;
   height: 18px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -1347,7 +1126,6 @@ button { font: inherit; }
   stroke-linejoin: round;
 }
 
-/* Instagram — rosa/magenta */
 .social-instagram {
   color: #ef39ae !important;
   border-color: rgba(239, 57, 174, 0.45) !important;
@@ -1356,18 +1134,12 @@ button { font: inherit; }
 .social-instagram:hover {
   color: #ffffff !important;
   border-color: #ef39ae !important;
-
   background: rgba(239, 57, 174, 0.12);
-
-  box-shadow:
-    0 0 12px rgba(239, 57, 174, 0.45),
+  box-shadow: 0 0 12px rgba(239, 57, 174, 0.45),
     0 0 28px rgba(239, 57, 174, 0.18);
-
   transform: translateY(-3px);
 }
 
-
-/* TikTok — azul */
 .social-tiktok {
   color: #347cff !important;
   border-color: rgba(52, 124, 255, 0.45) !important;
@@ -1376,18 +1148,12 @@ button { font: inherit; }
 .social-tiktok:hover {
   color: #ffffff !important;
   border-color: #347cff !important;
-
   background: rgba(52, 124, 255, 0.12);
-
-  box-shadow:
-    0 0 12px rgba(52, 124, 255, 0.45),
+  box-shadow: 0 0 12px rgba(52, 124, 255, 0.45),
     0 0 28px rgba(52, 124, 255, 0.18);
-
   transform: translateY(-3px);
 }
 
-
-/* WhatsApp — violeta */
 .social-whatsapp {
   color: #9b42ff !important;
   border-color: rgba(155, 66, 255, 0.45) !important;
@@ -1396,13 +1162,9 @@ button { font: inherit; }
 .social-whatsapp:hover {
   color: #ffffff !important;
   border-color: #9b42ff !important;
-
   background: rgba(155, 66, 255, 0.12);
-
-  box-shadow:
-    0 0 12px rgba(155, 66, 255, 0.45),
+  box-shadow: 0 0 12px rgba(155, 66, 255, 0.45),
     0 0 28px rgba(155, 66, 255, 0.18);
-
   transform: translateY(-3px);
 }
 
@@ -1417,14 +1179,21 @@ button { font: inherit; }
   font-size: 11px;
 }
 
-.footer-bottom a { color: inherit; }
+.footer-bottom a {
+  color: inherit;
+}
 
-.page-main { padding-top: var(--header-height); }
+/* =====================================================
+   08 — PÁGINAS INTERNAS / SOBRE
+===================================================== */
+
+.page-main {
+  padding-top: var(--header-height);
+}
 
 .page-hero {
-  padding-block: 50px 70px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(52,124,255,.13), transparent 30%),
+  padding-block: 10px;
+  background: radial-gradient(circle at 20% 20%, rgba(52,124,255,.13), transparent 30%),
     radial-gradient(circle at 80% 20%, rgba(239,57,174,.12), transparent 32%),
     #050505;
 }
@@ -1432,7 +1201,7 @@ button { font: inherit; }
 .page-hero h1 {
   max-width: 1250px;
   margin: 0;
-  font-size: clamp(50px, 10px, 55px);
+  font-size: clamp(2rem, 5vw, 3.45rem);
   line-height: .9;
   letter-spacing: -.055em;
   text-transform: uppercase;
@@ -1452,82 +1221,17 @@ button { font: inherit; }
 }
 
 .content-card h2,
-.content-card h3 { margin-top: 0; }
-
-.content-card p { color: var(--muted); }
-
-.menu-overlay {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  display: grid;
-  place-items: stretch end;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity .25s ease, visibility .25s ease;
+.content-card h3 {
+  margin-top: 0;
 }
 
-.menu-overlay.is-open {
-  visibility: visible;
-  opacity: 1;
+.content-card p {
+  color: var(--muted);
 }
 
-.menu-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  background: rgba(0,0,0,.55);
-  backdrop-filter: blur(2px);
-  cursor: pointer;
-}
-
-.menu-panel {
-  position: relative;
-  width: min(500px, 100%);
-  min-height: 100%;
-  padding: 20px;
-  overflow-y: auto;
-  background: rgba(5, 5, 8, 0.322);
-  border-left: 1px solid rgba(255,255,255,.1);
-  transform: translateX(100%);
-  transition: transform .35s cubic-bezier(.22,.61,.36,1);
-}
-
-.menu-overlay.is-open .menu-panel { transform: translateX(0); }
-
-.menu-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.menu-nav {
-  margin-top: 50px;
-  align-items: center;
-}
-
-.menu-nav a {
-  display: block;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  text-decoration: none;
-  font-size: clamp(18px, 5vw, 10px);
-  line-height: 1;
-  font-weight: 850;
-  letter-spacing: -.03em;
-  text-transform: uppercase;
-}
-
-.menu-nav a[aria-current="page"] { color: #6e91ff; }
-
-.menu-bottom {
-  display: grid;
-  gap: 22px;
-  margin-top: 30px;
-  justify-items: center;
-}
-
-.menu-bottom .language-switcher { justify-content: center; }
+/* =====================================================
+   09 — CONTATO / FORMULÁRIO
+===================================================== */
 
 .form {
   max-width: 760px;
@@ -1571,9 +1275,465 @@ button { font: inherit; }
 }
 
 .form-note {
-  color: #8f8c94;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: .82rem;
+  margin: 15px 0 0;
+  line-height: 1.5;
+  text-align: center;
 }
+
+.tattoo-contact {
+  background: radial-gradient(
+      circle at 10% 20%,
+      rgba(52, 124, 255, .08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(239, 57, 174, .08),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+.contact-intro {
+  max-width: 760px;
+  margin-bottom: 50px;
+}
+
+.contact-intro h2 {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(2.3rem, 5vw, 4.5rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.contact-intro p:last-child {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.tattoo-form {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 55px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.015)
+    );
+  box-shadow: var(--shadow);
+}
+
+.form-section {
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.form-section:last-of-type {
+  margin-bottom: 35px;
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.form-section-title span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(
+      135deg,
+      var(--blue),
+      var(--violet),
+      var(--pink)
+    );
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.form-section-title h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.tattoo-form .field {
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.tattoo-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tattoo-form label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.tattoo-form input,
+.tattoo-form select,
+.tattoo-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 17px;
+  background: rgba(0, 0, 0, .28);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.tattoo-form input::placeholder,
+.tattoo-form textarea::placeholder {
+  color: #77747d;
+}
+
+.tattoo-form select {
+  cursor: pointer;
+}
+
+.tattoo-form option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tattoo-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.tattoo-form input:focus,
+.tattoo-form select:focus,
+.tattoo-form textarea:focus {
+  border-color: var(--violet);
+  background: rgba(155, 66, 255, .04);
+  box-shadow: 0 0 0 3px rgba(155, 66, 255, .10);
+}
+
+.tattoo-form small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.tattoo-form .field.has-error input,
+.tattoo-form .field.has-error select,
+.tattoo-form .field.has-error textarea {
+  border-color: #ff4d7d;
+}
+
+.tattoo-form .gradient-button {
+  width: 100%;
+  max-width: 100%;
+  min-height: 56px;
+}
+
+/* =====================================================
+   10 — GALERIA / CATEGORIAS, BUSCA E IMAGENS
+===================================================== */
+
+
+.tattoo-section {
+  padding-block: 16px 30px;
+  background: var(--bg);
+  margin: 0 30px;
+}
+
+.tattoo-page .page-hero {
+  padding-block: 28px 12px;
+}
+
+.tattoo-page .section-description {
+  margin-top: 12px;
+}
+
+.tattoo-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tattoo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.tattoo-filter, .tattoo-search-toggle {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  font: inherit;
+  font-size: .899rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tattoo-filter:hover, .tattoo-search-toggle:hover {
+  border-color: var(--violet);
+}
+
+.tattoo-filter.is-active {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(100deg,var(--blue),var(--violet),var(--pink));
+}
+
+.tattoo-search-toggle {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.tattoo-search-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.tattoo-search-panel {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.tattoo-search-panel input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.tattoo-search-panel button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tattoo-search-panel[hidden], .tattoo-gallery .tattoo-card[hidden] {
+  display: none !important;
+}
+
+.tattoo-results {
+  color: var(--muted);
+  font-size: .82rem;
+  margin: 0 0 8px;
+}
+
+.tattoo-gallery {
+  --gallery-gap: 6px;
+  display: block;
+  column-count: 6;
+  column-gap: var(--gallery-gap);
+}
+
+.tattoo-gallery .tattoo-card {
+  display: inline-block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0 0 var(--gallery-gap);
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+  break-inside: avoid;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.tattoo-gallery .tattoo-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tattoo-gallery .tattoo-card[data-ratio="3:4"] .tattoo-photo {
+  aspect-ratio: 3 / 4;
+}
+
+.tattoo-gallery .tattoo-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tattoo-gallery .tattoo-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) rotate(-25deg);
+  color: rgba(255,255,255,.32);
+  text-shadow: 0 1px 2px rgba(0,0,0,.25);
+  font-size: clamp(10px,1.2vw,16px);
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.tattoo-gallery .tattoo-photo.is-marked .tattoo-watermark, .tattoo-gallery .tattoo-photo:focus-visible .tattoo-watermark {
+  opacity: 1;
+}
+
+.tattoo-gallery .tattoo-photo:focus-visible {
+  outline-offset: -3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =====================================================
+   GALERIA — CARREGAMENTO PROGRESSIVO
+===================================================== */
+
+.tattoo-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+/* Contador de imagens */
+
+.tattoo-load-info {
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+/* Botão carregar mais */
+
+.tattoo-load-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 28px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--text);
+
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    color .25s ease;
+}
+
+/* Hover */
+
+.tattoo-load-button:hover {
+  border-color: var(--violet);
+
+  background: linear-gradient(
+    100deg,
+    var(--blue),
+    var(--violet),
+    var(--pink)
+  );
+
+  color: #fff;
+}
+
+/* Acessibilidade */
+
+.tattoo-load-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Ocultar elementos */
+
+.tattoo-load-button[hidden],
+.tattoo-gallery .tattoo-card[hidden] {
+  display: none !important;
+}
+
+/* =====================================================
+   11 — ANIMAÇÕES
+===================================================== */
 
 .reveal {
   opacity: 0;
@@ -1587,462 +1747,370 @@ button { font: inherit; }
 }
 
 /* =====================================================
-   TATTOO GALLERY
+   PÁGINA SOBRE MIM
 ===================================================== */
 
-.tattoo-section {
-  background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(52, 124, 255, .08),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 85% 70%,
-      rgba(239, 57, 174, .08),
-      transparent 35%
-    ),
-    var(--bg);
-}
-
-
-/* CABEÇALHO */
-
-.section-heading {
-  max-width: 720px;
-  margin-bottom: 48px;
-}
-
-.section-heading h2 {
-  margin: 0 0 16px;
-  color: var(--text);
-  font-size: clamp(2.2rem, 5vw, 4.5rem);
-  line-height: .95;
-  letter-spacing: -.04em;
-}
-
-.section-description {
-  max-width: 620px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-
-/* =====================================================
-   FILTROS
-===================================================== */
-
-.tattoo-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 40px;
-}
-
-.tattoo-filter {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 13px 24px;
-  background: rgba(255, 255, 255, .03);
-  color: var(--muted);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    color .25s ease,
-    border-color .25s ease,
-    background .25s ease,
-    transform .25s ease;
-}
-
-.tattoo-filter:hover {
-  color: var(--text);
-  border-color: rgba(155, 66, 255, .5);
-  transform: translateY(-2px);
-}
-
-.tattoo-filter.is-active {
-  border-color: transparent;
-  color: #fff;
-  background:
-    linear-gradient(
-      100deg,
-      var(--blue),
-      var(--violet),
-      var(--pink)
-    );
-  box-shadow:
-    0 10px 35px rgba(155, 66, 255, .22);
-}
-
-
-/* =====================================================
-   GALERIA
-===================================================== */
-
-.tattoo-gallery {
+.about-section .content-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 
-/* =====================================================
-   CARD
-===================================================== */
+/* CARDS DA HISTÓRIA */
 
-.tattoo-card {
-  min-width: 0;
+.about-section .about-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+  margin: 0;
+
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+
   background: var(--surface);
-  box-shadow: var(--shadow);
-  transition:
-    transform .35s ease,
-    border-color .35s ease,
-    opacity .3s ease;
-}
-
-.tattoo-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(155, 66, 255, .4);
-}
-
-
-/* IMAGEM */
-
-.tattoo-image-button {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  padding: 0;
-  border: 0;
   overflow: hidden;
-  background: #000;
-  cursor: pointer;
+
+  transition:
+    border-color .3s ease,
+    transform .3s ease;
 }
 
-.tattoo-image-button img {
+
+/* IMAGENS */
+
+.about-card-image {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.about-card-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform .5s ease;
 }
 
-.tattoo-card:hover .tattoo-image-button img {
-  transform: scale(1.05);
+
+/* CONTEÚDO DOS CARDS */
+
+.about-card-content {
+  flex: 1;
+  padding: 24px;
 }
 
-
-/* EFEITO AO PASSAR O MOUSE */
-
-.tattoo-card-overlay {
-  position: absolute;
-  inset: auto 16px 16px 16px;
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 999px;
-  background: rgba(5, 5, 5, .72);
-  backdrop-filter: blur(12px);
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 700;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity .3s ease,
-    transform .3s ease;
-}
-
-.tattoo-card:hover .tattoo-card-overlay,
-.tattoo-image-button:focus-visible .tattoo-card-overlay {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-/* INFORMAÇÕES */
-
-.tattoo-card-info {
-  padding: 18px 20px 20px;
-}
-
-.tattoo-card-info h3 {
-  margin: 0 0 5px;
+.about-card-content h2 {
+  margin: 0 0 12px;
   color: var(--text);
-  font-size: 1.1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
-.tattoo-card-info span {
+.about-card-content p {
+  margin: 0;
   color: var(--muted);
-  font-size: .85rem;
+  font-size: .95rem;
+  line-height: 1.7;
 }
-
 
 /* =====================================================
-   MODAL / LIGHTBOX
+   POLÍTICA DE PRIVACIDADE E TERMOS DE USO
 ===================================================== */
 
-.tattoo-modal {
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 30px;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity .3s ease,
-    visibility .3s ease;
-}
-
-.tattoo-modal.is-open {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
-
-
-/* FUNDO */
-
-.tattoo-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, .88);
-  backdrop-filter: blur(12px);
-}
-
-
-/* CAIXA */
-
-.tattoo-modal-content {
-  position: relative;
-  z-index: 1;
+.legal-links {
   display: flex;
-  flex-direction: column;
-  width: min(100%, 1000px);
-  max-height: calc(100vh - 60px);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.legal-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.legal-link:hover {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+
+/* JANELA CENTRALIZADA */
+
+.legal-modal {
+  width: min(520px, calc(100% - 32px));
+  max-height: 75dvh;
+  box-sizing: border-box;
+
+  margin: auto;
+  padding: 0;
+
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  background: var(--surface, #121218);
+  color: var(--text, #ffffff);
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .6);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow:
-    0 30px 100px rgba(0, 0, 0, .7);
-  transform: scale(.95);
-  transition: transform .3s ease;
 }
 
-.tattoo-modal.is-open .tattoo-modal-content {
-  transform: scale(1);
+.legal-modal[open] {
+  animation: legal-enter .25s ease;
 }
 
+.legal-modal::backdrop {
+  background: rgba(0, 0, 0, .75);
+  backdrop-filter: blur(5px);
+}
 
-/* IMAGEM GRANDE */
-
-.tattoo-modal-image {
-  display: block;
-  width: 100%;
-  max-height: calc(100vh - 150px);
-  object-fit: contain;
-  background: #050505;
+body.legal-open {
+  overflow: hidden;
 }
 
 
-/* BOTÃO X */
+/* CONTEÚDO */
 
-.tattoo-modal-close {
+.legal-content {
+  position: relative;
+  padding: 25px;
+
+  max-height: 75dvh;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) transparent;
+}
+
+.legal-content h2 {
+  padding-right: 30px;
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+}
+
+.legal-content h3 {
+  margin: 20px 0 8px;
+  font-size: .95rem;
+  color: var(--text);
+}
+
+.legal-content p {
+  margin: 0 0 12px;
+  font-size: .85rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+
+/* BOTÃO FECHAR */
+
+.legal-close {
   position: absolute;
-  z-index: 2;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
+
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, .2);
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: rgba(5, 5, 5, .7);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  font-size: 30px;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
+}
+
+.legal-close:hover {
+  background: var(--violet);
+  color: #fff;
+}
+
+
+/* =====================================================
+   BANNER DE COOKIES
+===================================================== */
+
+.cookie-banner {
+  position: fixed;
+
+  bottom: 20px;
+  right: 20px;
+
+  z-index: 1500;
+
+  width: min(390px, calc(100% - 40px));
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  border: 1px solid rgba(155, 66, 255, .35);
+  border-radius: 16px;
+
+  background: rgba(15, 15, 22, .97);
+  backdrop-filter: blur(15px);
+
+  color: var(--text);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+
+  animation: legal-enter .3s ease;
+}
+
+.cookie-content h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.cookie-content p {
+  margin: 0 0 10px;
+
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+
+/* BOTÕES DE COOKIES */
+
+.cookie-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.cookie-button,
+.cookie-manage {
+  min-height: 36px;
+  padding: 8px 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: rgba(155, 66, 255, .08);
+  color: var(--text);
+
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
   transition:
     background .25s ease,
-    transform .25s ease;
+    border-color .25s ease;
 }
 
-.tattoo-modal-close:hover {
-  background:
-    linear-gradient(
-      135deg,
-      var(--violet),
-      var(--pink)
-    );
-  transform: rotate(90deg);
+.cookie-button:hover,
+.cookie-manage:hover {
+  border-color: var(--violet);
+  background: rgba(155, 66, 255, .2);
 }
 
 
-/* LEGENDA */
+/* PREFERÊNCIAS DE COOKIES */
 
-.tattoo-modal-caption {
-  padding: 18px 24px;
+.cookie-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 12px 0;
+  padding: 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: .85rem;
 }
 
-.tattoo-modal-caption h2 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.1rem;
+.cookie-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
 }
 
 
-/* =====================================================
-   ACESSIBILIDADE
-===================================================== */
+/* ÍCONE FLUTUANTE */
 
-.tattoo-filter:focus-visible,
-.tattoo-image-button:focus-visible,
-.tattoo-modal-close:focus-visible {
+.cookie-floating {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+
+   display: none !important;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  background: #121218;
+  color: var(--violet);
+
+  cursor: pointer;
+}
+
+.cookie-floating:hover {
+  border-color: var(--violet);
+}
+
+
+/* ELEMENTOS OCULTOS */
+
+.cookie-banner[hidden],
+.cookie-floating[hidden],
+.legal-modal:not([open]) {
+  display: none !important;
+}
+
+
+/* ACESSIBILIDADE */
+
+.legal-link:focus-visible,
+.legal-close:focus-visible,
+.cookie-button:focus-visible,
+.cookie-manage:focus-visible,
+.cookie-floating:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 
-/* =====================================================
-   RESPONSIVO
-===================================================== */
+/* ANIMAÇÃO */
 
-@media (max-width: 1000px) {
+@keyframes legal-enter {
 
-  .tattoo-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 
-}
-
-
-@media (max-width: 700px) {
-
-  .section-heading {
-    margin-bottom: 32px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-
-  .tattoo-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .tattoo-card {
-    border-radius: 18px;
-  }
-
-  .tattoo-card-info {
-    padding: 14px;
-  }
-
-  .tattoo-card-overlay {
-    display: none;
-  }
-
-}
-
-
-@media (max-width: 480px) {
-
-.site-footer {
-    padding-block: 10px 26px;
-}
-.page-hero {
-    padding-block: 20px 0px;
-}
-
-  .tattoo-filters {
-    gap: 8px;
-  }
-
-  .tattoo-filter {
-    padding: 10px 17px;
-    font-size: .85rem;
-  }
-
-  .tattoo-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tattoo-image-button {
-    aspect-ratio: 3 / 4;
-  }
-
-  .tattoo-card-info h3 {
-    font-size: .95rem;
-  }
-
-  .tattoo-card-info span {
-    font-size: .75rem;
-  }
-
-  .tattoo-modal {
-    padding: 12px;
-  }
-
-  .tattoo-modal-content {
-    max-height: calc(100vh - 24px);
-    border-radius: 18px;
-  }
-
-  .tattoo-modal-image {
-    max-height: calc(100vh - 100px);
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-  .reveal { opacity: 1; transform: none; }
-}
-
-@media (max-width: 900px) {
-  .tattoo-grid { grid-template-columns: repeat(2, 1fr); }
-  .studio { grid-template-columns: 1fr; }
-  .content-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 640px) {
-  :root { --header-height: 68px; }
-  .container { width: min(calc(100% - 28px), var(--container)); }
-  .language-switcher a { min-width: 30px; padding-inline: 7px; }
-  .menu-button { padding-inline: 14px; }
-  .menu-button .menu-label { display: none; }
-  .hero-content { padding-block: 90px 48px; }
-  .hero h1 { font-size: clamp(25px, 12vw, 50px); }
-  .hero-tabs { display: grid; margin-top: 26px;  }
-  .hero-tab { min-width: 0; }
-  .page-hero { font-size: 30px ; }
-  .tattoo-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tattoo-card, .tattoo-card img { min-height: 230px; }
-  .studio-media { min-height: 340px; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; }
-  .menu-panel { padding-inline: 22px; }
-  .eyebrow,.section-kicker {font-size: 10px; }
-  .hero h1 span { display: initial; }
-  .logo { font-size: 12px; }
-  .tattoo-card, .tattoo-card img { min-height: 30px; }
-  .section { padding-top: 30px; padding-bottom: 30px; }
 
 }

@@ -1,0 +1,304 @@
+/* =====================================================
+   SARAH MONTEIRO — RESPONSIVIDADE GLOBAL
+   Compartilhado por PT, EN e ES. Carregar após styles.css.
+===================================================== */
+
+/* 01 — BASE FLUIDA / TODAS AS TELAS */
+:root {
+  --header-height: 80px;
+  --responsive-gutter: clamp(16px, 4vw, 48px);
+}
+
+body { min-width: 0; }
+html { scroll-padding-top: calc(var(--header-height) + 12px); }
+.container, .site-header .container {
+  width: min(calc(100% - 2 * var(--responsive-gutter)), var(--container, 1240px));
+  margin-inline: auto;
+}
+.site-header { height: var(--header-height); }
+.header-inner { min-width: 0; }
+.header-actions { flex-shrink: 0; }
+.desktop-nav { gap: clamp(16px, 2.3vw, 36px); }
+.desktop-nav a { white-space: nowrap; }
+.page-main { padding-top: var(--header-height); }
+.section { padding-block: clamp(30px, 5vw, 54px); }
+.section-heading h2 { font-size: clamp(1.8rem, 4.2vw, 3.125rem); line-height: 1.05; }
+.section-heading p, .section-description { line-height: 1.6; }
+.page-hero h1, .page-hero .hero-title {
+  font-size: clamp(1.7rem, 4vw, 3.45rem);
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+.gradient-button, .gradient-button-tatu {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px clamp(16px, 2.4vw, 30px);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.35;
+}
+#tattoos .gradient-button-tatu {
+  display: flex;
+  width: fit-content;
+  margin: 24px auto 0;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 02 — HOME */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.hero-content {
+  min-width: 0;
+  padding-top: calc(var(--header-height) + 28px);
+  padding-bottom: clamp(32px, 6vh, 80px);
+}
+.hero-background-image { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { max-width: 100%; line-height: .95; overflow-wrap: break-word; }
+.hero h1 span { display: block; }
+.hero-copy { line-height: 1.55; }
+.tattoo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tattoo-grid .tattoo-card { min-width: 0; min-height: 0; aspect-ratio: 3 / 4; }
+.tattoo-grid .tattoo-card img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.tattoo-grid .tattoo-card h3 { overflow-wrap: break-word; }
+.story h2 { font-size: clamp(1.9rem, 5vw, 4rem); line-height: 1.08; }
+
+/* 03 — GALERIA / MASONRY */
+.tattoo-section { margin-inline: clamp(12px, 2.2vw, 40px); padding-block: 16px 30px; }
+.tattoo-page .page-hero { padding-block: 24px 10px; }
+.tattoo-toolbar { gap: 10px; flex-wrap: wrap; }
+.tattoo-filters { min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 6px; }
+.tattoo-filter, .tattoo-search-toggle { min-height: 40px; max-width: 100%; white-space: normal; line-height: 1.3; }
+.tattoo-search-toggle { justify-content: center; }
+.tattoo-search-panel { width: 100%; min-width: 0; }
+.tattoo-search-panel input { min-width: 0; width: 100%; }
+.tattoo-search-panel button { flex-shrink: 0; }
+.tattoo-gallery { column-count: 6; --gallery-gap: 6px; column-gap: var(--gallery-gap); }
+.tattoo-gallery .tattoo-card { break-inside: avoid; width: 100%; }
+.tattoo-gallery .tattoo-photo img { object-fit: contain; }
+.tattoo-gallery .tattoo-card[hidden], .tattoo-search-panel[hidden] { display: none !important; }
+.tattoo-load-more { gap: 10px; margin-top: 20px; text-align: center; }
+.tattoo-load-button { width: 100%; max-width: 280px; min-height: 44px; padding: 12px 18px; font-size: .85rem; }
+.tattoo-load-info { font-size: .78rem; }
+
+/* 04 — SOBRE MIM */
+.about-section .content-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); }
+.about-section .about-card { min-width: 0; overflow: hidden; }
+.about-card-image { aspect-ratio: 4 / 3; height: auto; overflow: hidden; }
+.about-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-card-content { padding: clamp(16px, 2vw, 24px); }
+.about-card-content h2 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.about-card-content p { font-size: .9rem; line-height: 1.65; }
+
+/* 05 — CONTATO / ORÇAMENTO */
+.tattoo-form { width: 100%; max-width: 950px; min-width: 0; }
+.tattoo-form .field, .form-row > * { min-width: 0; }
+.tattoo-form input, .tattoo-form select, .tattoo-form textarea { width: 100%; min-width: 0; max-width: 100%; }
+.tattoo-form .gradient-button { width: 100%; max-width: 100%; min-height: 48px; }
+.form-section-title span { flex: 0 0 38px; }
+.form-section-title h3 { overflow-wrap: break-word; }
+.contact-intro h2 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.05; }
+
+/* 06 — RODAPÉ */
+.footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.footer-grid > div { min-width: 0; }
+.footer-bottom { flex-wrap: wrap; align-items: center; gap: 14px; }
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.legal-link { line-height: 1.4; }
+/* Preferências disponíveis somente no rodapé; aviso inicial preservado. */
+.cookie-floating { display: none !important; }
+
+/* 07 — AGENDA / PRIVACIDADE / COOKIES */
+.agenda-button {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  margin: 12px auto;
+  padding: 8px 16px;
+  font-size: .85rem;
+  text-align: center;
+}
+.agenda-modal, .legal-modal { box-sizing: border-box; margin: auto; max-height: 85vh; max-height: 85dvh; }
+.agenda-modal { width: min(540px, calc(100% - 32px)); overflow-y: auto; }
+.legal-modal { width: min(520px, calc(100% - 32px)); overflow: hidden; }
+.legal-content { box-sizing: border-box; max-height: 85vh; max-height: 85dvh; overflow-y: auto; }
+.agenda-content, .legal-content { overscroll-behavior: contain; }
+.agenda-details { min-width: 0; overflow-wrap: break-word; }
+.agenda-footer .gradient-button { width: fit-content; max-width: 100%; margin-inline: auto; }
+.cookie-banner { box-sizing: border-box; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+.cookie-actions { flex-wrap: wrap; }
+
+/* 08 — NOTEBOOK / TABLET HORIZONTAL */
+@media (max-width: 1100px) {
+  :root { --header-height: 72px; --responsive-gutter: 24px; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .desktop-nav { display: none; }
+  .menu-button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .menu-panel { width: min(440px, 92vw); max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .tattoo-gallery { column-count: 5; }
+  .section-heading { margin-bottom: 34px; }
+}
+
+/* 09 — TABLET VERTICAL */
+@media (max-width: 900px) {
+  .tattoo-gallery { column-count: 4; }
+  .tattoo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .studio, .content-grid { grid-template-columns: 1fr; }
+  .about-section .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-bottom { justify-content: center; text-align: center; }
+  .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .contact-intro { margin-bottom: 30px; }
+}
+
+/* 10 — CELULAR GRANDE */
+@media (max-width: 700px) {
+  :root { --responsive-gutter: 18px; }
+  .tattoo-gallery { column-count: 3; --gallery-gap: 5px; }
+  .tattoo-section { margin-inline: 14px; }
+  .section-heading { margin-bottom: 26px; }
+  .tattoo-form { padding: 24px 20px; border-radius: 20px; }
+  .tattoo-form .form-row { grid-template-columns: 1fr; gap: 0; }
+  .form-section { padding-bottom: 22px; margin-bottom: 24px; }
+  .form-section:last-of-type { margin-bottom: 20px; }
+  .form-section-title { margin-bottom: 20px; gap: 10px; }
+  .tattoo-form .field { margin-bottom: 18px; }
+  .tattoo-form input, .tattoo-form textarea, .tattoo-form select, .tattoo-search-panel input { font-size: 16px; }
+  .tattoo-form input, .tattoo-form select { min-height: 48px; }
+  .tattoo-form textarea { resize: vertical; }
+}
+
+/* 11 — CELULAR */
+@media (max-width: 640px) {
+  :root { --header-height: 68px; --responsive-gutter: 16px; }
+  .section { padding-block: 30px; }
+  .section-description { font-size: .95rem; }
+  .header-inner { gap: 6px; }
+  .site-header .logo { font-size: clamp(11px, 3vw, 15px); letter-spacing: .06em; white-space: nowrap; }
+  .header-actions { gap: 4px; }
+  .language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 40px; padding-inline: 4px; font-size: 11px; }
+  .menu-button { padding: 0 4px; min-width: 40px; min-height: 44px; }
+  .menu-button .menu-label { display: none; }
+  .menu-panel { padding: 72px 22px 24px; }
+  .menu-nav { gap: 18px; }
+  .menu-nav a { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .menu-bottom .gradient-button { max-width: 100%; }
+  .hero-content { padding-bottom: 36px; }
+  .hero h1 { font-size: clamp(3.4rem, 9vw, 3.5rem); line-height: 1; }
+  .hero h1 span { display: inline; }
+  .hero-copy { margin-top: 18px; font-size: 15px; }
+  .hero-tabs { display: grid; margin-top: 24px; }
+  .hero-tab { min-width: 0; }
+  .eyebrow, .section-kicker { font-size: 14px; letter-spacing: .16em; }
+  .hero .gradient-button { margin: 5px 40px; }
+  .tattoo-grid { gap: 10px; }
+  .tattoo-grid .tattoo-card { border-radius: 14px; }
+  .tattoo-grid .tattoo-card h3 { font-size: clamp(.8rem, 3vw, 1rem); }
+  .studio-media { min-height: 0; aspect-ratio: 4 / 3; }
+  .about-section .content-grid { grid-template-columns: 1fr; max-width: 480px; gap: 16px; }
+  .about-section .about-card { border-radius: 16px; }
+  .about-card-content { padding: 18px; }
+  .about-card-image { aspect-ratio: 16 / 10; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .footer-grid p { margin-inline: auto; }
+  .footer-links, .socials { justify-content: center; align-items: center; }
+  .footer-bottom { flex-direction: column; gap: 12px; margin-top: 24px; }
+  .tattoo-section { padding-block: 10px 22px; }
+  .tattoo-page .page-hero { padding-block: 18px 8px; }
+  .tattoo-filter, .tattoo-search-toggle { padding: 8px 11px; font-size: .8rem; min-height: 40px; }
+  .agenda-modal { width: min(500px, calc(100% - 24px)); max-height: 85dvh; border-radius: 18px; }
+  .agenda-content { padding: 24px 16px; }
+  .agenda-heading { margin-bottom: 18px; }
+  .agenda-list { gap: 8px; }
+  .agenda-item { gap: 10px; padding: 10px; border-radius: 12px; }
+  .agenda-date { flex: 0 0 68px; min-height: 60px; padding: 6px; }
+  .agenda-date strong { font-size: 1rem; }
+  .agenda-details h3 { font-size: .9rem; }
+  .agenda-details p { font-size: .8rem; }
+  .agenda-footer { margin-top: 18px; }
+  .legal-content { padding: 22px 18px; }
+}
+
+/* 12 — CELULAR COMPACTO */
+@media (max-width: 480px) {
+  :root { --responsive-gutter: 14px; }
+  .hero-content { padding: 10px; }
+  .section-heading { margin-bottom: 24px; }
+  .section-heading p { font-size: .95rem; margin-top: 14px; }
+  .tattoo-section { margin-inline: 10px; }
+  .tattoo-gallery { column-count: 2; --gallery-gap: 5px; }
+  .tattoo-gallery .tattoo-card { border-radius: 6px; }
+  .tattoo-gallery .tattoo-watermark { font-size: 10px; }
+  .tattoo-filter, .tattoo-search-toggle { font-size: .75rem; padding: 7px 10px; }
+  .tattoo-search-panel { gap: 6px; }
+  .tattoo-search-panel input { padding-inline: 10px; }
+  .tattoo-search-panel button { padding-inline: 10px; min-height: 44px; }
+  .tattoo-form { padding: 20px 14px; border-radius: 16px; }
+  .tattoo-form input, .tattoo-form select, .tattoo-form textarea { padding: 12px; }
+  .contact-intro h2 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+  .contact-intro p:last-child { font-size: .95rem; }
+  .site-footer { padding-block: 28px 22px; }
+  .legal-links { gap: 8px 12px; }
+  .legal-link { font-size: .72rem; padding-block: 5px; }
+  .legal-modal { width: calc(100% - 24px); border-radius: 14px; }
+  .legal-content h2 { font-size: 1.2rem; }
+  .legal-content h3 { font-size: .95rem; }
+  .legal-content p { font-size: .875rem; line-height: 1.65; }
+  .cookie-banner {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: 12px;
+    width: calc(100% - 24px);
+    padding: 16px;
+  }
+  .cookie-actions { gap: 6px; }
+  .cookie-button, .cookie-manage { min-height: 44px; padding: 8px 10px; font-size: .75rem; }
+}
+
+/* 13 — TELAS MUITO ESTREITAS */
+@media (max-width: 360px) {
+  :root { --responsive-gutter: 10px; }
+  .site-header .logo { font-size: 18px; letter-spacing: .02em; }
+  .header-actions { gap: 2px; }
+  .language-switcher a { min-width: 25px; padding-inline: 3px; }
+  .tattoo-section { margin-inline: 8px; }
+  .tattoo-filters { gap: 4px; }
+  .tattoo-filter, .tattoo-search-toggle { padding-inline: 8px; }
+  .tattoo-form { padding-inline: 12px; }
+  .agenda-date { flex-basis: 58px; }
+  .agenda-date strong { font-size: .9rem; }
+  .cookie-actions > button { flex: 1 1 100%; }
+}
+
+/* 14 — TELAS BAIXAS / CELULAR DEITADO */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-content { padding-top: calc(var(--header-height) + 18px); padding-bottom: 24px; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+  .hero h1 span { display: inline; }
+  .hero-copy { margin-top: 12px; }
+  .hero .gradient-button { margin-top: 14px; }
+  .menu-panel { padding-top: 60px; padding-bottom: 20px; }
+  .agenda-modal, .legal-modal, .legal-content { max-height: 90dvh; }
+}
+
+/* 15 — MOUSE / TOUCH / ACESSIBILIDADE */
+@media (hover: hover) and (pointer: fine) {
+  .tattoo-gallery .tattoo-photo:hover .tattoo-watermark { opacity: 1; }
+  .about-section .about-card:hover { border-color: var(--violet); transform: translateY(-4px); }
+  .about-card:hover .about-card-image img { transform: scale(1.04); }
+}
+@media (pointer: coarse) {
+  .tattoo-filter, .tattoo-search-toggle, .tattoo-load-button { min-height: 44px; }
+  .legal-link { min-height: 36px; }
+  .agenda-close, .legal-close { min-width: 40px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .legal-modal, .cookie-banner, .agenda-modal { animation: none; }
+  .about-section .about-card:hover, .about-card:hover .about-card-image img { transform: none; }
+}
