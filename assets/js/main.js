@@ -789,13 +789,11 @@
 
       "",
 
-      "✨ *NOVO PEDIDO DE ORÇAMENTO*",
+      "*NOVO PEDIDO DE ORÇAMENTO*",
 
       "",
 
-      "━━━━━━━━━━━━━━━━━━━━",
-
-      "👤 *DADOS DO CLIENTE*",
+      "*DADOS DO CLIENTE*",
 
       "",
 
@@ -809,9 +807,7 @@
 
       "",
 
-      "━━━━━━━━━━━━━━━━━━━━",
-
-      "🎨 *PROJETO DE TATUAGEM*",
+      "*PROJETO DE TATUAGEM*",
 
       "",
 
@@ -831,9 +827,7 @@
 
       "",
 
-      "━━━━━━━━━━━━━━━━━━━━",
-
-      "📅 *DISPONIBILIDADE PARA AGENDAMENTO*",
+      "*DISPONIBILIDADE PARA AGENDAMENTO*",
 
       "",
 
@@ -847,17 +841,13 @@
 
       "",
 
-      "━━━━━━━━━━━━━━━━━━━━",
-
-      "🔗 *REFERÊNCIAS*",
+      "*REFERÊNCIAS*",
 
       "",
 
       value("reference") || "Não informada",
 
       "",
-
-      "━━━━━━━━━━━━━━━━━━━━",
 
       `Idioma do site: ${t.language}`,
 
