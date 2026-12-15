@@ -501,3 +501,51 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
   }
 
 }
+
+/* =====================================================
+   HERO — TÍTULO PRINCIPAL MOBILE
+===================================================== */
+
+@media (max-width: 700px) and (orientation: portrait) {
+
+  .hero-content {
+    width: calc(100% - 24px);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .hero h1 {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: clamp(42px, 13vw, 72px);
+    font-weight: 900;
+
+    line-height: 1.02;
+    letter-spacing: -.045em;
+
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero .eyebrow {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    margin-bottom: 22px;
+  }
+
+  .hero-copy {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-top: 24px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .hero h1 {
+    font-size: clamp(42px, 16vw, 72px);
+  }
+
+}
