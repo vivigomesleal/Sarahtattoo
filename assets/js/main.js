@@ -1966,3 +1966,326 @@
   }
 
 })();
+
+/* =====================================================
+   PWA — ADICIONAR SITE À TELA INICIAL
+===================================================== */
+
+(() => {
+
+  "use strict";
+
+  let deferredPrompt = null;
+
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1
+    );
+
+  const isAndroid =
+    /Android/i.test(navigator.userAgent);
+
+  const isMobile = isIOS || isAndroid;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+
+  /* NÃO EXIBIR DENTRO DO APP INSTALADO */
+
+  if (!isMobile || isStandalone) return;
+
+
+  /* =====================================================
+     TRADUÇÕES
+  ===================================================== */
+
+  const translations = {
+
+    pt: {
+
+      title: "Tenha minha arte sempre por perto!",
+
+      description:
+        "Salve o Sarah Tattoo na tela inicial do seu celular e acompanhe meu portfólio, novidades e agenda.",
+
+      button: "Adicionar à tela inicial",
+
+      close: "Fechar aviso",
+
+      ios:
+        "Abra o site no Safari, toque em Compartilhar e selecione Adicionar à Tela de Início. Ative Abrir como App da Web, se disponível, e confirme.",
+
+      android:
+        "Abra o site no Chrome, toque nos três pontinhos e selecione Instalar app ou Adicionar à tela inicial."
+
+    },
+
+    en: {
+
+      title: "Keep my art close to you!",
+
+      description:
+        "Add Sarah Tattoo to your home screen and keep up with my portfolio, news and availability.",
+
+      button: "Add to home screen",
+
+      close: "Close notification",
+
+      ios:
+        "Open the website in Safari, tap Share and select Add to Home Screen. Enable Open as Web App if available, then confirm.",
+
+      android:
+        "Open the website in Chrome, tap the three-dot menu and select Install app or Add to Home screen."
+
+    },
+
+    es: {
+
+      title: "¡Ten mi arte siempre cerca de ti!",
+
+      description:
+        "Añade Sarah Tattoo a la pantalla de inicio de tu móvil y descubre mi portafolio, novedades y disponibilidad.",
+
+      button: "Añadir a la pantalla de inicio",
+
+      close: "Cerrar aviso",
+
+      ios:
+        "Abre el sitio en Safari, pulsa Compartir y selecciona Añadir a la pantalla de inicio. Activa Abrir como app web si está disponible y confirma.",
+
+      android:
+        "Abre el sitio en Chrome, pulsa el menú de tres puntos y selecciona Instalar aplicación o Añadir a la pantalla de inicio."
+
+    }
+
+  };
+
+
+  const lang = (document.documentElement.lang || "pt")
+    .toLowerCase()
+    .split("-")[0];
+
+  const t = translations[lang] || translations.pt;
+
+  const storageKey = "sarah-install-dismissed";
+
+
+  /* =====================================================
+     CAPTURAR SOLICITAÇÃO DE INSTALAÇÃO
+  ===================================================== */
+
+  window.addEventListener("beforeinstallprompt", event => {
+
+    event.preventDefault();
+
+    deferredPrompt = event;
+
+  });
+
+
+  /* =====================================================
+     CONTROLE DE EXIBIÇÃO
+  ===================================================== */
+
+  function wasDismissed() {
+
+    try {
+
+      return sessionStorage.getItem(storageKey) === "true";
+
+    } catch {
+
+      return false;
+
+    }
+
+  }
+
+
+  function hideBanner() {
+
+    document.getElementById("pwa-install-banner")?.remove();
+
+    try {
+
+      sessionStorage.setItem(storageKey, "true");
+
+    } catch {
+
+      // Continua funcionando sem armazenamento.
+
+    }
+
+  }
+
+
+  /* =====================================================
+     CRIAR AVISO DE INSTALAÇÃO
+  ===================================================== */
+
+  function showInstallBanner() {
+
+    if (wasDismissed()) return;
+
+    if (document.getElementById("pwa-install-banner")) return;
+
+    const banner = document.createElement("aside");
+
+    banner.id = "pwa-install-banner";
+
+    banner.className = "pwa-install-banner";
+
+    banner.innerHTML = `
+
+      <button
+        type="button"
+        class="pwa-install-close"
+        aria-label="${t.close}">
+        &times;
+      </button>
+
+      <div class="pwa-install-content">
+
+        <img
+          src="/assets/images/icon-192.png"
+          alt=""
+          width="56"
+          height="56">
+
+        <div>
+
+          <h3>${t.title}</h3>
+
+          <p>${t.description}</p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="pwa-install-button">
+        ${t.button}
+      </button>
+
+      <p
+        class="pwa-install-instructions"
+        aria-live="polite"
+        hidden>
+      </p>
+
+    `;
+
+
+    /* INSERIR APÓS A HERO OU ANTES DO RODAPÉ */
+
+    const hero = document.querySelector(".hero");
+
+    const footer = document.querySelector("footer");
+
+    if (hero) {
+
+      hero.insertAdjacentElement("afterend", banner);
+
+    } else if (footer) {
+
+      footer.before(banner);
+
+    } else {
+
+      document.body.appendChild(banner);
+
+    }
+
+
+    const installButton =
+      banner.querySelector(".pwa-install-button");
+
+    const closeButton =
+      banner.querySelector(".pwa-install-close");
+
+    const instructions =
+      banner.querySelector(".pwa-install-instructions");
+
+
+    /* BOTÃO FECHAR */
+
+    closeButton.addEventListener("click", hideBanner);
+
+
+    /* BOTÃO INSTALAR */
+
+    installButton.addEventListener("click", async () => {
+
+      if (deferredPrompt) {
+
+        const promptEvent = deferredPrompt;
+
+        deferredPrompt = null;
+
+        try {
+
+          await promptEvent.prompt();
+
+          const result = await promptEvent.userChoice;
+
+          if (result.outcome === "accepted") {
+
+            hideBanner();
+
+            return;
+
+          }
+
+        } catch (error) {
+
+          console.error("Erro na instalação:", error);
+
+        }
+
+      }
+
+
+      /* INSTRUÇÕES PARA INSTALAÇÃO MANUAL */
+
+      instructions.textContent =
+        isIOS ? t.ios : t.android;
+
+      instructions.hidden = false;
+
+    });
+
+  }
+
+
+  /* OCULTAR APÓS INSTALAÇÃO */
+
+  window.addEventListener("appinstalled", () => {
+
+    deferredPrompt = null;
+
+    hideBanner();
+
+  });
+
+
+  /* INICIALIZAÇÃO */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      showInstallBanner
+    );
+
+  } else {
+
+    showInstallBanner();
+
+  }
+
+})();
