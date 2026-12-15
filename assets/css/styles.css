@@ -2114,3 +2114,128 @@ body.legal-open {
   }
 
 }
+
+/* =====================================================
+   FORMULÁRIO — DISPONIBILIDADE DE AGENDAMENTO
+===================================================== */
+
+.tattoo-form .availability-row {
+  align-items: start;
+  gap: 24px;
+}
+
+.tattoo-form .availability-field {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 20px;
+  border: none;
+}
+
+.availability-field legend {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.availability-field small {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.availability-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tattoo-form .availability-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 10px 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, .025);
+
+  color: var(--text);
+  font-size: .82rem;
+  font-weight: 400;
+  line-height: 1.4;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease;
+}
+
+
+/* CHECKBOX */
+
+.tattoo-form .availability-option input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+
+  flex: 0 0 17px;
+
+  width: 17px;
+  height: 17px;
+  min-height: 17px;
+
+  margin: 0;
+  padding: 0;
+
+  accent-color: var(--violet, #9345ef);
+
+  cursor: pointer;
+}
+
+
+/* OPÇÃO SELECIONADA */
+
+.availability-option:has(input:checked) {
+  border-color: var(--violet, #9345ef);
+  background: rgba(147, 69, 239, .12);
+}
+
+.availability-option:focus-within {
+  outline: 1px solid var(--violet, #9345ef);
+  outline-offset: 2px;
+}
+
+.availability-times {
+  min-width: 0;
+}
+
+.tattoo-form #preferred-time {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.availability-note {
+  display: block;
+
+  padding: 14px;
+  margin-top: 20px;
+
+  border-left: 2px solid var(--violet, #9345ef);
+  border-radius: 6px;
+
+  background: rgba(147, 69, 239, .06);
+
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.6;
+}

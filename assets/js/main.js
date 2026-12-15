@@ -510,166 +510,406 @@
 ===================================================== */
 
 (() => {
-  'use strict';
-  const form = document.getElementById('tattoo-contact-form');
-  if (!form) return;
-  const phoneNumber = '5521988873448';
-  const status = document.getElementById('form-status');
-  const lang = (document.documentElement.lang || 'pt').toLowerCase().split('-')[0];
-  const translations = {
-    pt: { required: 'Confira os campos obrigatórios e os dados informados.', phone: 'Informe um WhatsApp válido, com DDD e código do país, se necessário.', ready: 'Abrindo o WhatsApp. Confira a mensagem e toque em Enviar.', language: 'Português' },
-    en: { required: 'Please check the required fields and your details.', phone: 'Enter a valid WhatsApp number, including the country code if needed.', ready: 'Opening WhatsApp. Review your message and tap Send.', language: 'Inglês' },
-    es: { required: 'Revisa los campos obligatorios y los datos introducidos.', phone: 'Introduce un número de WhatsApp válido, con el código del país si es necesario.', ready: 'Abriendo WhatsApp. Revisa el mensaje y pulsa Enviar.', language: 'Espanhol' }
-  };
-  const t = translations[lang] || translations.pt;
-  const ids = ['name','phone','email','tattoo-theme','placement','size','style','message','preferred-day','preferred-time','location','reference'];
-  const fields = Object.fromEntries(ids.map(id => [id, form.querySelector('#' + id)]));
-  if (ids.some(id => !fields[id])) return;
-  const required = ['name','phone','tattoo-theme','placement','size','message'];
-  const value = id => fields[id].value.trim();
-  const mark = (field, bad) => {
-    field.closest('.field')?.classList.toggle('has-error', bad);
-    if (bad) field.setAttribute('aria-invalid','true');
-    else field.removeAttribute('aria-invalid');
-  };
-  const announce = text => { if (status) status.textContent = text; };
-  
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    let invalid = [];
-    ids.forEach(id => mark(fields[id], false));
-    required.forEach(id => { if (!value(id) || !fields[id].validity.valid) invalid.push(id); });
-    const phone = value('phone');
-    const digits = phone.replace(/\D/g,'');
-    const badPhone = Boolean(phone) && (!/^[+\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15);
-    if (badPhone) invalid.push('phone');
-    if (value('email') && !fields.email.validity.valid) invalid.push('email');
-    invalid = [...new Set(invalid)];
-    if (invalid.length) {
-      invalid.forEach(id => mark(fields[id], true));
-      announce(badPhone ? t.phone : t.required);
-      fields[invalid[0]].focus();
-      return;
-    }
-    // Rótulos em português para facilitar a triagem da Sarah.
-    // Os dados escritos pelo cliente e os valores dos selects não são traduzidos.
-    const lines = [
-      'Olá, Sarah! Gostaria de solicitar um orçamento de tatuagem.', '',
-      '*NOVO PEDIDO DE ORÇAMENTO*', '',
-      '*Dados do cliente*',
-      `Nome: ${value('name')}`,
-      `WhatsApp: ${phone}`,
-      value('email') ? `E-mail: ${value('email')}` : '', '',
-      '*Projeto de tatuagem*',
-      `Tema: ${value('tattoo-theme')}`,
-      value('style') ? `Estilo: ${value('style')}` : '',
-      `Local do corpo: ${value('placement')}`,
-      `Tamanho: ${value('size')}`,
-      `Ideia: ${value('message')}`, '',
-      '*Agendamento*',
-      `Dia da semana: ${value('preferred-day') || 'A combinar'}`,
-      `Horários de preferência: ${value('preferred-time') || 'A combinar'}`,
-      `Local: ${value('location') || 'A combinar'}`,
-      `Idioma do site: ${t.language}`,
-      'Origem: sarahtattoo.art'
-    ];
-    const message = lines.filter((line, i, arr) => line !== '' || (i>0 && arr[i-1] !== '')).join('\n').trim();
-    announce(t.ready);
-    // Navegação na própria aba evita bloqueio de pop-up em celulares.
-    // O usuário ainda precisa confirmar o envio no WhatsApp.
-    window.location.assign(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`);
-  });
-  form.addEventListener('input', event => {
-    const f = event.target;
-    if (f.matches('input, select, textarea') && f.value.trim() && f.validity.valid) mark(f,false);
-  });
-})();
-
-/* =====================================================
-   AGENDA — ABERTURA E FECHAMENTO
-===================================================== */
-
-(() => {
 
   "use strict";
 
-  const agendaModal =
-    document.getElementById("agenda-modal");
+  const form = document.getElementById("tattoo-contact-form");
 
-  const agendaOpen =
-    document.getElementById("agenda-open");
+  if (!form) return;
 
-  const agendaClose =
-    document.getElementById("agenda-close");
+  const phoneNumber = "5521988873448";
 
-  if (!agendaModal || !agendaOpen || !agendaClose) {
-    return;
+  const formStatus = document.getElementById("form-status");
+
+  const lang = (document.documentElement.lang || "pt")
+    .toLowerCase()
+    .split("-")[0];
+
+
+  /* =====================================================
+     TRADUÇÕES
+  ===================================================== */
+
+  const translations = {
+
+    pt: {
+      required: "Confira os campos obrigatórios.",
+      phone: "Informe um número de WhatsApp válido.",
+      email: "Informe um e-mail válido.",
+      ready: "Abrindo o WhatsApp. Confira e envie sua mensagem.",
+      error: "Não foi possível abrir o WhatsApp. Tente novamente.",
+      language: "Português"
+    },
+
+    en: {
+      required: "Please check the required fields.",
+      phone: "Please enter a valid WhatsApp number.",
+      email: "Please enter a valid email address.",
+      ready: "Opening WhatsApp. Review and send your message.",
+      error: "Unable to open WhatsApp. Please try again.",
+      language: "Inglês"
+    },
+
+    es: {
+      required: "Revisa los campos obligatorios.",
+      phone: "Introduce un número de WhatsApp válido.",
+      email: "Introduce un correo electrónico válido.",
+      ready: "Abriendo WhatsApp. Revisa y envía tu mensaje.",
+      error: "No se pudo abrir WhatsApp. Inténtalo de nuevo.",
+      language: "Espanhol"
+    }
+
+  };
+
+  const t = translations[lang] || translations.pt;
+
+
+  /* =====================================================
+     FUNÇÕES AUXILIARES
+  ===================================================== */
+
+  const getField = id => form.querySelector("#" + id);
+
+  const value = id => {
+    return getField(id)?.value.trim() || "";
+  };
+
+  const selectedValues = name => {
+
+    return Array.from(
+      form.querySelectorAll(
+        `input[name="${name}"]:checked`
+      )
+    )
+      .map(input => input.value)
+      .join(", ");
+
+  };
+
+  function announce(text) {
+
+    if (formStatus) {
+      formStatus.textContent = text;
+    }
+
+  }
+
+  function markError(field, invalid) {
+
+    if (!field) return;
+
+    field.closest(".field")?.classList.toggle(
+      "has-error",
+      invalid
+    );
+
+    if (invalid) {
+
+      field.setAttribute("aria-invalid", "true");
+
+    } else {
+
+      field.removeAttribute("aria-invalid");
+
+    }
+
   }
 
 
-  /* ABRIR AGENDA */
+  /* =====================================================
+     SELECIONAR TODOS OS DIAS
+  ===================================================== */
 
-  function openAgenda() {
+  const anyDay = getField("any-day");
 
-    if (agendaModal.open) return;
+  const dayCheckboxes = Array.from(
+    form.querySelectorAll('input[name="preferred-day"]')
+  );
 
-    agendaModal.showModal();
+  if (anyDay && dayCheckboxes.length) {
 
-    document.body.classList.add("agenda-open");
+    anyDay.checked = dayCheckboxes.every(
+      checkbox => checkbox.checked
+    );
+
+    anyDay.addEventListener("change", () => {
+
+      dayCheckboxes.forEach(checkbox => {
+
+        checkbox.checked = anyDay.checked;
+
+      });
+
+    });
+
+    dayCheckboxes.forEach(checkbox => {
+
+      checkbox.addEventListener("change", () => {
+
+        anyDay.checked = dayCheckboxes.every(
+          day => day.checked
+        );
+
+      });
+
+    });
 
   }
 
 
-  /* FECHAR AGENDA */
+  /* =====================================================
+     ENVIO DO FORMULÁRIO
+  ===================================================== */
 
-  function closeAgenda() {
+  form.addEventListener("submit", event => {
 
-    agendaModal.close();
+    event.preventDefault();
 
-  }
+    let firstInvalid = null;
+
+    const requiredFields = [
+      "name",
+      "phone",
+      "tattoo-theme",
+      "placement",
+      "size",
+      "message"
+    ];
 
 
-  /* BOTÃO DE ABERTURA */
+    /* LIMPAR ERROS ANTERIORES */
 
-  agendaOpen.addEventListener("click", openAgenda);
-
-
-  /* BOTÃO X */
-
-  agendaClose.addEventListener("click", closeAgenda);
+    form.querySelectorAll("input, select, textarea")
+      .forEach(field => markError(field, false));
 
 
-  /* CLICAR FORA DA JANELA */
+    /* VALIDAR CAMPOS OBRIGATÓRIOS */
 
-  agendaModal.addEventListener("click", (event) => {
+    for (const id of requiredFields) {
 
-    const rect = agendaModal.getBoundingClientRect();
+      const field = getField(id);
 
-    const clickedOutside =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
+      if (!field) {
 
-    if (
-      event.target === agendaModal &&
-      clickedOutside
-    ) {
+        console.error("Campo obrigatório não encontrado:", id);
 
-      closeAgenda();
+        announce(t.error);
+
+        return;
+
+      }
+
+      const invalid =
+        !value(id) || !field.validity.valid;
+
+      markError(field, invalid);
+
+      if (invalid && !firstInvalid) {
+
+        firstInvalid = field;
+
+      }
+
+    }
+
+    if (firstInvalid) {
+
+      announce(t.required);
+
+      firstInvalid.focus();
+
+      return;
+
+    }
+
+
+    /* VALIDAR WHATSAPP */
+
+    const phone = value("phone");
+
+    const digits = phone.replace(/\D/g, "");
+
+    const validPhone =
+      /^[+\d\s().-]+$/.test(phone) &&
+      digits.length >= 7 &&
+      digits.length <= 15;
+
+    if (!validPhone) {
+
+      markError(getField("phone"), true);
+
+      announce(t.phone);
+
+      getField("phone")?.focus();
+
+      return;
+
+    }
+
+
+    /* VALIDAR E-MAIL */
+
+    const email = getField("email");
+
+    if (email && value("email") && !email.validity.valid) {
+
+      markError(email, true);
+
+      announce(t.email);
+
+      email.focus();
+
+      return;
+
+    }
+
+
+    /* =====================================================
+       DISPONIBILIDADE DO CLIENTE
+    ===================================================== */
+
+    const days = anyDay?.checked
+      ? "Qualquer dia"
+      : selectedValues("preferred-day") || "A combinar";
+
+    const periods =
+      selectedValues("preferred-period") || "A combinar";
+
+    const times =
+      value("preferred-time") || "A combinar";
+
+
+    /* =====================================================
+       MONTAR MENSAGEM DO WHATSAPP
+    ===================================================== */
+
+    const lines = [
+
+      "Olá, Sarah! Gostaria de solicitar um orçamento de tatuagem.",
+
+      "",
+
+      "✨ *NOVO PEDIDO DE ORÇAMENTO*",
+
+      "",
+
+      "━━━━━━━━━━━━━━━━━━━━",
+
+      "👤 *DADOS DO CLIENTE*",
+
+      "",
+
+      `Nome: ${value("name")}`,
+
+      `WhatsApp: ${phone}`,
+
+      value("email")
+        ? `E-mail: ${value("email")}`
+        : null,
+
+      "",
+
+      "━━━━━━━━━━━━━━━━━━━━",
+
+      "🎨 *PROJETO DE TATUAGEM*",
+
+      "",
+
+      `Tema: ${value("tattoo-theme")}`,
+
+      `Estilo: ${value("style") || "A definir"}`,
+
+      `Local do corpo: ${value("placement")}`,
+
+      `Tamanho: ${value("size")}`,
+
+      "",
+
+      "*Ideia / descrição:*",
+
+      value("message"),
+
+      "",
+
+      "━━━━━━━━━━━━━━━━━━━━",
+
+      "📅 *DISPONIBILIDADE PARA AGENDAMENTO*",
+
+      "",
+
+      `Dias disponíveis: ${days}`,
+
+      `Períodos de preferência: ${periods}`,
+
+      `Horários disponíveis: ${times}`,
+
+      `Local: ${value("location") || "A combinar"}`,
+
+      "",
+
+      "━━━━━━━━━━━━━━━━━━━━",
+
+      "🔗 *REFERÊNCIAS*",
+
+      "",
+
+      value("reference") || "Não informada",
+
+      "",
+
+      "━━━━━━━━━━━━━━━━━━━━",
+
+      `Idioma do site: ${t.language}`,
+
+      "Origem: sarahtattoo.art"
+
+    ];
+
+
+    const whatsappMessage = lines
+      .filter(line => line !== null)
+      .join("\n");
+
+
+    /* =====================================================
+       ABRIR WHATSAPP
+    ===================================================== */
+
+    const whatsappURL =
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    announce(t.ready);
+
+    try {
+
+      window.location.href = whatsappURL;
+
+    } catch (error) {
+
+      console.error("Erro ao abrir WhatsApp:", error);
+
+      announce(t.error);
 
     }
 
   });
 
 
-  /* RESTAURAR PÁGINA AO FECHAR, INCLUSIVE COM ESC */
+  /* REMOVER DESTAQUE DE ERRO AO EDITAR */
 
-  agendaModal.addEventListener("close", () => {
+  form.addEventListener("input", event => {
 
-    document.body.classList.remove("agenda-open");
+    const field = event.target;
 
-    agendaOpen.focus();
+    if (
+      field.matches("input, select, textarea") &&
+      field.value.trim() &&
+      field.validity.valid
+    ) {
+
+      markError(field, false);
+
+    }
 
   });
 

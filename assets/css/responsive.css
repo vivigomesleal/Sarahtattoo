@@ -447,3 +447,57 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
   }
 
 }
+
+/* =====================================================
+   DISPONIBILIDADE — TABLET E MOBILE
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .tattoo-form .availability-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .availability-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .availability-options {
+    gap: 6px;
+  }
+
+  .tattoo-form .availability-option {
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: .78rem;
+  }
+
+  .tattoo-form .availability-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    flex-basis: 18px;
+  }
+
+  .tattoo-form #preferred-time {
+    font-size: 16px;
+  }
+
+  .availability-note {
+    font-size: .75rem;
+  }
+
+}
+
+@media (max-width: 340px) {
+
+  .availability-options {
+    grid-template-columns: 1fr;
+  }
+
+}

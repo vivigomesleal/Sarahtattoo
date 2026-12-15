@@ -391,66 +391,184 @@
         <textarea id="message" name="message" placeholder="Describe tu idea, referencias, el significado del tatuaje y los elementos que te gustaría incluir..." required="" rows="6"></textarea>
        </div>
       </div>
-      <!-- REFERÊNCIA E AGENDAMENTO -->
-      <div class="form-section">
-       <div class="form-section-title">
-        <span>
-         03
-        </span>
-        <h3>
-         Reserva de cita
-        </h3>
-       </div>
-       <div class="form-row">
-        <div class="field">
-         <label for="preferred-day">Día de la semana de preferencia</label>
-         <select id="preferred-day" name="preferred-day">
-            <option value="">Selecciona un día</option>
-            <option value="Segunda-feira">Lunes</option>
-            <option value="Terça-feira">Martes</option>
-            <option value="Quarta-feira">Miércoles</option>
-            <option value="Quinta-feira">Jueves</option>
-            <option value="Sexta-feira">Viernes</option>
-            <option value="Sábado">Sábado</option>
-            <option value="Domingo">Domingo</option>
-            <option value="Qualquer dia">Cualquier día</option>
-         </select>
-        </div>
-        <div class="field">
-         <label for="preferred-time">Horarios de preferencia</label>
-         <input id="preferred-time" name="preferred-time" type="text" placeholder="Ej.: por la mañana o de 14:00 a 18:00" maxlength="150"/>
-        </div>
-       </div>
-        <div class="field">
-         <label for="location">
-          ¿Dónde prefieres tatuarte?
-         </label>
-         <select id="location" name="location">
-          <option value="">
-           Selecciona
-          </option>
-          <option value="Estúdio no Niteroi">
-           Estudio en Niterói
-          </option>
-          <option value="Estudio na Tijuca">
-           Estudio en Tijuca
-          </option>
-          <option value="Ainda não sei">
-           Aún no lo sé
-          </option>
-         </select>
-        </div>
-       </div>
-       <div class="field">
-        <label for="reference">
-         Referencia del tatuaje
+      <!-- REFERENCIA Y RESERVA DE CITA -->
+
+<div class="form-section">
+
+  <div class="form-section-title">
+    <span>03</span>
+    <h3>Disponibilidad para citas</h3>
+  </div>
+
+  <div class="form-row availability-row">
+
+    <!-- DÍAS DE LA SEMANA -->
+
+    <fieldset class="field availability-field">
+
+      <legend>¿Qué días tienes disponibilidad?</legend>
+
+      <small>Selecciona todos los días que quieras.</small>
+
+      <div class="availability-options">
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Segunda-feira">
+          Lunes
         </label>
-        <input id="reference" name="reference" placeholder="Pega aquí un enlace o describe una referencia" type="text"/>
-        <small>
-         Si tienes imágenes de referencia, podrás enviarlas directamente por WhatsApp después.
-        </small>
-       </div>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Terça-feira">
+          Martes
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Quarta-feira">
+          Miércoles
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Quinta-feira">
+          Jueves
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Sexta-feira">
+          Viernes
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Sábado">
+          Sábado
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Domingo">
+          Domingo
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" id="any-day">
+          Cualquier día
+        </label>
+
       </div>
+
+    </fieldset>
+
+
+    <!-- FRANJAS HORARIAS Y HORARIOS -->
+
+    <div class="availability-times">
+
+      <fieldset class="field availability-field">
+
+        <legend>Franjas horarias de preferencia</legend>
+
+        <small>Selecciona una o varias franjas horarias.</small>
+
+        <div class="availability-options">
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Manhã">
+            Mañana
+          </label>
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Tarde">
+            Tarde
+          </label>
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Noite">
+            Noche
+          </label>
+
+        </div>
+
+      </fieldset>
+
+
+      <div class="field">
+
+        <label for="preferred-time">
+          Horarios disponibles
+        </label>
+
+        <textarea
+          id="preferred-time"
+          name="preferred-time"
+          rows="3"
+          maxlength="500"
+          placeholder="Ej.: martes después de las 14:00 y sábado de 9:00 a 12:00"></textarea>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- LUGAR DE LA CITA -->
+
+  <div class="field">
+
+    <label for="location">
+      ¿Dónde prefieres tatuarte?
+    </label>
+
+    <select id="location" name="location">
+
+      <option value="">Selecciona un lugar</option>
+
+      <option value="Estúdio em Niterói">
+        Estudio en Niterói
+      </option>
+
+      <option value="Estúdio na Tijuca">
+        Estudio en Tijuca
+      </option>
+
+      <option value="Cabo Frio">
+        Cabo Frio
+      </option>
+
+      <option value="Ainda não sei">
+        Todavía no lo sé
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- REFERENCIA DEL TATUAJE -->
+
+  <div class="field">
+
+    <label for="reference">
+      Referencia del tatuaje
+    </label>
+
+    <input
+      id="reference"
+      name="reference"
+      type="text"
+      placeholder="Pega un enlace o describe tu referencia"/>
+
+    <small>
+      Si tienes imágenes de referencia, podrás enviarlas
+      directamente por WhatsApp más adelante.
+    </small>
+
+  </div>
+
+  <small class="availability-note">
+    Los días y horarios indicados están sujetos a disponibilidad
+    y se confirmarán directamente por WhatsApp.
+  </small>
+
+</div>
       <button class="gradient-button" type="submit">
        Enviar por WhatsApp
       </button>

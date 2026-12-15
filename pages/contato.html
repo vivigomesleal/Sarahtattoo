@@ -394,66 +394,172 @@
        </div>
       </div>
       <!-- REFERÊNCIA E AGENDAMENTO -->
-      <div class="form-section">
-       <div class="form-section-title">
-        <span>
-         03
-        </span>
-        <h3>
-         Agendamento
-        </h3>
-       </div>
-       <div class="form-row">
-        <div class="field">
-         <label for="preferred-day">Dia da semana de preferência</label>
-         <select id="preferred-day" name="preferred-day">
-            <option value="">Selecione um dia</option>
-            <option value="Segunda-feira">Segunda-feira</option>
-            <option value="Terça-feira">Terça-feira</option>
-            <option value="Quarta-feira">Quarta-feira</option>
-            <option value="Quinta-feira">Quinta-feira</option>
-            <option value="Sexta-feira">Sexta-feira</option>
-            <option value="Sábado">Sábado</option>
-            <option value="Domingo">Domingo</option>
-            <option value="Qualquer dia">Qualquer dia</option>
-         </select>
-        </div>
-        <div class="field">
-         <label for="preferred-time">Horários de preferência</label>
-         <input id="preferred-time" name="preferred-time" type="text" placeholder="Ex.: manhã ou das 14h às 18h" maxlength="150"/>
-        </div>
-       </div>
-        <div class="field">
-         <label for="location">
-          Onde prefere tatuar?
-         </label>
-         <select id="location" name="location">
-          <option value="">
-           Selecione
-          </option>
-          <option value="Estúdio no Niteroi">
-           Estúdio no Niteroi
-          </option>
-          <option value="Estudio na Tijuca">
-           Estudio na Tijuca
-          </option>
-          <option value="Ainda não sei">
-           Ainda não sei
-          </option>
-         </select>
-        </div>
-       </div>
-       <div class="field">
-        <label for="reference">
-         Referência da tatuagem
+
+<div class="form-section">
+
+  <div class="form-section-title">
+    <span>03</span>
+    <h3>Disponibilidade para agendamento</h3>
+  </div>
+
+  <div class="form-row availability-row">
+
+    <!-- DIAS DA SEMANA -->
+
+    <fieldset class="field availability-field">
+
+      <legend>Quais dias você tem disponibilidade?</legend>
+
+      <small>Selecione quantos desejar.</small>
+
+      <div class="availability-options">
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Segunda-feira">
+          Segunda-feira
         </label>
-        <input id="reference" name="reference" placeholder="Cole aqui um link ou descreva uma referência" type="text"/>
-        <small>
-         Se tiver imagens de referência, você poderá enviá-las diretamente
-            pelo WhatsApp depois.
-        </small>
-       </div>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Terça-feira">
+          Terça-feira
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Quarta-feira">
+          Quarta-feira
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Quinta-feira">
+          Quinta-feira
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Sexta-feira">
+          Sexta-feira
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Sábado">
+          Sábado
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" name="preferred-day" value="Domingo">
+          Domingo
+        </label>
+
+        <label class="availability-option">
+          <input type="checkbox" id="any-day">
+          Qualquer dia
+        </label>
+
       </div>
+
+    </fieldset>
+
+
+    <!-- PERÍODOS E HORÁRIOS -->
+
+    <div class="availability-times">
+
+      <fieldset class="field availability-field">
+
+        <legend>Períodos de preferência</legend>
+
+        <small>Selecione um ou mais períodos.</small>
+
+        <div class="availability-options">
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Manhã">
+            Manhã
+          </label>
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Tarde">
+            Tarde
+          </label>
+
+          <label class="availability-option">
+            <input type="checkbox" name="preferred-period" value="Noite">
+            Noite
+          </label>
+
+        </div>
+
+      </fieldset>
+
+
+      <div class="field">
+
+        <label for="preferred-time">
+          Horários disponíveis
+        </label>
+
+        <textarea
+          id="preferred-time"
+          name="preferred-time"
+          rows="3"
+          maxlength="500"
+          placeholder="Ex.: terça após as 14h e sábado das 9h às 12h">
+        </textarea>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOCAL DE ATENDIMENTO -->
+
+  <div class="field">
+
+    <label for="location">
+      Onde prefere tatuar?
+    </label>
+
+    <select id="location" name="location">
+
+      <option value="">Selecione</option>
+      <option value="Estúdio em Niterói">Estúdio em Niterói</option>
+      <option value="Estúdio na Tijuca">Estúdio na Tijuca</option>
+      <option value="Cabo Frio">Cabo Frio</option>
+      <option value="Ainda não sei">Ainda não sei</option>
+
+    </select>
+
+  </div>
+
+
+  <!-- REFERÊNCIA -->
+
+  <div class="field">
+
+    <label for="reference">
+      Referência da tatuagem
+    </label>
+
+    <input
+      id="reference"
+      name="reference"
+      type="text"
+      placeholder="Cole aqui um link ou descreva uma referência"/>
+
+    <small>
+      Se tiver imagens de referência, você poderá enviá-las
+      diretamente pelo WhatsApp depois.
+    </small>
+
+  </div>
+
+  <small class="availability-note">
+    Os dias e horários informados estão sujeitos à disponibilidade
+    da agenda e serão confirmados diretamente pelo WhatsApp.
+  </small>
+
+</div>
       <button class="gradient-button" type="submit">
        Enviar pelo WhatsApp
       </button>
