@@ -522,7 +522,7 @@
     es: { required: 'Revisa los campos obligatorios y los datos introducidos.', phone: 'Introduce un número de WhatsApp válido, con el código del país si es necesario.', ready: 'Abriendo WhatsApp. Revisa el mensaje y pulsa Enviar.', language: 'Espanhol' }
   };
   const t = translations[lang] || translations.pt;
-  const ids = ['name','phone','email','tattoo-theme','placement','size','style','message','preferred-date','location','reference'];
+  const ids = ['name','phone','email','tattoo-theme','placement','size','style','message','preferred-day','preferred-time','location','reference'];
   const fields = Object.fromEntries(ids.map(id => [id, form.querySelector('#' + id)]));
   if (ids.some(id => !fields[id])) return;
   const required = ['name','phone','tattoo-theme','placement','size','message'];
@@ -533,10 +533,7 @@
     else field.removeAttribute('aria-invalid');
   };
   const announce = text => { if (status) status.textContent = text; };
-  const date = () => {
-    const raw = value('preferred-date');
-    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw.split('-').reverse().join('/') : '';
-  };
+  
   form.addEventListener('submit', event => {
     event.preventDefault();
     let invalid = [];
@@ -570,9 +567,9 @@
       `Tamanho: ${value('size')}`,
       `Ideia: ${value('message')}`, '',
       '*Agendamento*',
-      date() ? `Data desejada: ${date()}` : 'Data: a combinar',
-      value('location') ? `Local: ${value('location')}` : 'Local: a combinar',
-      value('reference') ? `Referência: ${value('reference')}` : '', '',
+      `Dia da semana: ${value('preferred-day') || 'A combinar'}`,
+      `Horários de preferência: ${value('preferred-time') || 'A combinar'}`,
+      `Local: ${value('location') || 'A combinar'}`,
       `Idioma do site: ${t.language}`,
       'Origem: sarahtattoo.art'
     ];

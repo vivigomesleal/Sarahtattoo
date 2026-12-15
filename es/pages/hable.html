@@ -403,11 +403,24 @@
        </div>
        <div class="form-row">
         <div class="field">
-         <label for="preferred-date">
-          Fecha deseada
-         </label>
-         <input id="preferred-date" name="preferred-date" type="date"/>
+         <label for="preferred-day">Día de la semana de preferencia</label>
+         <select id="preferred-day" name="preferred-day">
+            <option value="">Selecciona un día</option>
+            <option value="Segunda-feira">Lunes</option>
+            <option value="Terça-feira">Martes</option>
+            <option value="Quarta-feira">Miércoles</option>
+            <option value="Quinta-feira">Jueves</option>
+            <option value="Sexta-feira">Viernes</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
+            <option value="Qualquer dia">Cualquier día</option>
+         </select>
         </div>
+        <div class="field">
+         <label for="preferred-time">Horarios de preferencia</label>
+         <input id="preferred-time" name="preferred-time" type="text" placeholder="Ej.: por la mañana o de 14:00 a 18:00" maxlength="150"/>
+        </div>
+       </div>
         <div class="field">
          <label for="location">
           ¿Dónde prefieres tatuarte?
