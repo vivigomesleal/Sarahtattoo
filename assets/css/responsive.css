@@ -371,7 +371,7 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 
     margin: 0 auto;
 
-    font-size: clamp(30px, 9vw, 48px);
+    font-size: 50px;
     line-height: 1.05;
     letter-spacing: -.04em;
 
@@ -437,9 +437,6 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
     width: calc(100% - 28px);
   }
 
-  .hero h1 {
-    font-size: 30px;
-  }
 
   .hero .eyebrow {
     font-size: .6rem;

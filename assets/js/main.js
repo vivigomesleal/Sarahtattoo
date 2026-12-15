@@ -509,226 +509,84 @@
    FORMULÁRIO DE TATUAGEM → WHATSAPP
 ===================================================== */
 
-// COLOQUE AQUI O NÚMERO DA TATUADORA
-// Formato internacional, somente números.
-// Exemplo Brasil: 5511999999999
-
-const tattooWhatsApp = "5521988873448";
-
-const tattooForm = document.getElementById("tattoo-contact-form");
-const formStatus = document.getElementById("form-status");
-
-
-if (tattooForm) {
-
-  tattooForm.addEventListener("submit", function (event) {
-
+(() => {
+  'use strict';
+  const form = document.getElementById('tattoo-contact-form');
+  if (!form) return;
+  const phoneNumber = '5521988873448';
+  const status = document.getElementById('form-status');
+  const lang = (document.documentElement.lang || 'pt').toLowerCase().split('-')[0];
+  const translations = {
+    pt: { required: 'Confira os campos obrigatórios e os dados informados.', phone: 'Informe um WhatsApp válido, com DDD e código do país, se necessário.', ready: 'Abrindo o WhatsApp. Confira a mensagem e toque em Enviar.', language: 'Português' },
+    en: { required: 'Please check the required fields and your details.', phone: 'Enter a valid WhatsApp number, including the country code if needed.', ready: 'Opening WhatsApp. Review your message and tap Send.', language: 'Inglês' },
+    es: { required: 'Revisa los campos obligatorios y los datos introducidos.', phone: 'Introduce un número de WhatsApp válido, con el código del país si es necesario.', ready: 'Abriendo WhatsApp. Revisa el mensaje y pulsa Enviar.', language: 'Espanhol' }
+  };
+  const t = translations[lang] || translations.pt;
+  const ids = ['name','phone','email','tattoo-theme','placement','size','style','message','preferred-date','location','reference'];
+  const fields = Object.fromEntries(ids.map(id => [id, form.querySelector('#' + id)]));
+  if (ids.some(id => !fields[id])) return;
+  const required = ['name','phone','tattoo-theme','placement','size','message'];
+  const value = id => fields[id].value.trim();
+  const mark = (field, bad) => {
+    field.closest('.field')?.classList.toggle('has-error', bad);
+    if (bad) field.setAttribute('aria-invalid','true');
+    else field.removeAttribute('aria-invalid');
+  };
+  const announce = text => { if (status) status.textContent = text; };
+  const date = () => {
+    const raw = value('preferred-date');
+    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw.split('-').reverse().join('/') : '';
+  };
+  form.addEventListener('submit', event => {
     event.preventDefault();
-
-
-    /* ================================================
-       ELEMENTOS
-    ================================================ */
-
-    const name = document.getElementById("name");
-    const phone = document.getElementById("phone");
-    const email = document.getElementById("email");
-
-    const theme = document.getElementById("tattoo-theme");
-    const placement = document.getElementById("placement");
-    const size = document.getElementById("size");
-    const style = document.getElementById("style");
-
-    const message = document.getElementById("message");
-
-    const preferredDate =
-      document.getElementById("preferred-date");
-
-    const location =
-      document.getElementById("location");
-
-    const reference =
-      document.getElementById("reference");
-
-
-    /* ================================================
-       VALIDAÇÃO
-    ================================================ */
-
-    const requiredFields = [
-      name,
-      phone,
-      theme,
-      placement,
-      size,
-      message
-    ];
-
-    let formIsValid = true;
-
-
-    requiredFields.forEach((field) => {
-
-      const fieldWrapper = field.closest(".field");
-
-      if (!field.value.trim()) {
-
-        fieldWrapper.classList.add("has-error");
-
-        formIsValid = false;
-
-      } else {
-
-        fieldWrapper.classList.remove("has-error");
-
-      }
-
-    });
-
-
-    /* E-MAIL OPCIONAL, MAS SE PREENCHER DEVE SER VÁLIDO */
-
-    if (
-      email.value.trim() &&
-      !email.validity.valid
-    ) {
-
-      email.closest(".field")
-        .classList.add("has-error");
-
-      formIsValid = false;
-
-    }
-
-
-    if (!formIsValid) {
-
-      formStatus.textContent =
-        "Por favor, preencha os campos obrigatórios.";
-
+    let invalid = [];
+    ids.forEach(id => mark(fields[id], false));
+    required.forEach(id => { if (!value(id) || !fields[id].validity.valid) invalid.push(id); });
+    const phone = value('phone');
+    const digits = phone.replace(/\D/g,'');
+    const badPhone = Boolean(phone) && (!/^[+\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15);
+    if (badPhone) invalid.push('phone');
+    if (value('email') && !fields.email.validity.valid) invalid.push('email');
+    invalid = [...new Set(invalid)];
+    if (invalid.length) {
+      invalid.forEach(id => mark(fields[id], true));
+      announce(badPhone ? t.phone : t.required);
+      fields[invalid[0]].focus();
       return;
-
     }
-
-
-    /* ================================================
-       FUNÇÃO PARA EVITAR CAMPOS VAZIOS
-    ================================================ */
-
-    function valueOrDefault(value) {
-
-      return value.trim()
-        ? value.trim()
-        : "Não informado";
-
-    }
-
-
-    /* ================================================
-       DATA
-    ================================================ */
-
-    let formattedDate = "Não informada";
-
-    if (preferredDate.value) {
-
-      const dateParts =
-        preferredDate.value.split("-");
-
-      formattedDate =
-        `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
-
-    }
-
-
-    /* ================================================
-       MONTA A MENSAGEM
-    ================================================ */
-
-    const whatsappMessage =
-
-`✨ *NOVO PEDIDO DE TATUAGEM*
-
-━━━━━━━━━━━━━━━━━━━━
-
-👤 *DADOS DO CLIENTE*
-
-Nome:
-${valueOrDefault(name.value)}
-
-WhatsApp:
-${valueOrDefault(phone.value)}
-
-E-mail:
-${valueOrDefault(email.value)}
-
-━━━━━━━━━━━━━━━━━━━━
-
-🎨 *SOBRE A TATUAGEM*
-
-Tema:
-${valueOrDefault(theme.value)}
-
-Estilo:
-${valueOrDefault(style.value)}
-
-Local do corpo:
-${valueOrDefault(placement.value)}
-
-Tamanho aproximado:
-${valueOrDefault(size.value)}
-
-Ideia / descrição:
-${valueOrDefault(message.value)}
-
-━━━━━━━━━━━━━━━━━━━━
-
-📅 *AGENDAMENTO*
-
-Data desejada:
-${formattedDate}
-
-Local:
-${valueOrDefault(location.value)}
-
-━━━━━━━━━━━━━━━━━━━━
-
-🔗 *REFERÊNCIA*
-
-${valueOrDefault(reference.value)}
-
-━━━━━━━━━━━━━━━━━━━━
-
-Mensagem enviada através do site.
-`;
-
-
-    /* ================================================
-       ABRE WHATSAPP
-    ================================================ */
-
-    const whatsappURL =
-      `https://wa.me/${tattooWhatsApp}?text=${encodeURIComponent(
-        whatsappMessage
-      )}`;
-
-
-    window.open(
-      whatsappURL,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-
-    /* ================================================
-       MENSAGEM NO SITE
-    ================================================ */
-
-    if (formStatus) formStatus.textContent = "Continue pelo WhatsApp para enviar sua mensagem.";
-
+    // Rótulos em português para facilitar a triagem da Sarah.
+    // Os dados escritos pelo cliente e os valores dos selects não são traduzidos.
+    const lines = [
+      'Olá, Sarah! Gostaria de solicitar um orçamento de tatuagem.', '',
+      '*NOVO PEDIDO DE ORÇAMENTO*', '',
+      '*Dados do cliente*',
+      `Nome: ${value('name')}`,
+      `WhatsApp: ${phone}`,
+      value('email') ? `E-mail: ${value('email')}` : '', '',
+      '*Projeto de tatuagem*',
+      `Tema: ${value('tattoo-theme')}`,
+      value('style') ? `Estilo: ${value('style')}` : '',
+      `Local do corpo: ${value('placement')}`,
+      `Tamanho: ${value('size')}`,
+      `Ideia: ${value('message')}`, '',
+      '*Agendamento*',
+      date() ? `Data desejada: ${date()}` : 'Data: a combinar',
+      value('location') ? `Local: ${value('location')}` : 'Local: a combinar',
+      value('reference') ? `Referência: ${value('reference')}` : '', '',
+      `Idioma do site: ${t.language}`,
+      'Origem: sarahtattoo.art'
+    ];
+    const message = lines.filter((line, i, arr) => line !== '' || (i>0 && arr[i-1] !== '')).join('\n').trim();
+    announce(t.ready);
+    // Navegação na própria aba evita bloqueio de pop-up em celulares.
+    // O usuário ainda precisa confirmar o envio no WhatsApp.
+    window.location.assign(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`);
   });
-
-}
+  form.addEventListener('input', event => {
+    const f = event.target;
+    if (f.matches('input, select, textarea') && f.value.trim() && f.validity.valid) mark(f,false);
+  });
+})();
 
 /* =====================================================
    AGENDA — ABERTURA E FECHAMENTO
